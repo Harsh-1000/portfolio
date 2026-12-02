@@ -1,0 +1,28 @@
+/* Resume pop-up. All colors/fonts come from /theme. */
+.resume-back{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:max(16px,3vh) 16px;background:color-mix(in srgb,var(--deep) 80%,transparent);backdrop-filter:blur(6px);animation:rFade .2s ease}
+.resume-card{position:relative;display:flex;flex-direction:column;width:min(860px,100%);height:min(92vh,1100px);background:var(--deep);border:1px solid var(--coral);border-radius:20px;box-shadow:0 0 0 6px color-mix(in srgb,var(--coral) 13%,transparent),0 40px 80px -20px #000;color:var(--ink);font-family:var(--font-body);animation:rPop .35s cubic-bezier(.2,1.4,.4,1)}
+.resume-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.resume-head h2{margin:0;flex:1 1 200px;font-size:19px;font-weight:800;color:var(--moon);line-height:1.2}
+.resume-head h2 small{display:block;font:400 13px var(--font-mono);color:var(--muted);margin-top:2px}
+.resume-act{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line-2);background:none;color:var(--ink);text-decoration:none;font:600 15px var(--font-body);cursor:pointer}
+.resume-act.primary{background:var(--coral);border-color:var(--coral);color:var(--on-coral);font-weight:700}
+.resume-x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--night-2);color:var(--ink);font-size:20px;cursor:pointer}
+.resume-body{flex:1;min-height:0;background:var(--ninja);border-radius:0 0 19px 19px;overflow:auto;overscroll-behavior:contain}
+.resume-body img{display:block;width:100%;height:auto;background:var(--white)}
+@keyframes rPop{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rFade{from{opacity:0}to{opacity:1}}
+@media(max-width:560px){.resume-head h2 small{display:none}.resume-head h2{flex:1 1 120px;font-size:17px}.resume-act span{display:none}.resume-act{padding:0 14px}.resume-card{height:94vh}}
+@media(prefers-reduced-motion:reduce){.resume-card,.resume-back{animation:none}}
+/* selectable text over the resume image (desktop) + the "Ask" button */
+.resume-page{position:relative}
+.resume-text{position:absolute;inset:0;--ph:1000px;color:transparent;line-height:1;cursor:text}
+.resume-text span{position:absolute;display:inline-block;white-space:pre;transform-origin:0 0;font-size:calc(var(--ph) * var(--h) / 100 * .95);font-family:Arial,Helvetica,sans-serif;user-select:text;-webkit-user-select:text}
+.resume-text ::selection,.resume-text::selection{background:color-mix(in srgb,var(--coral) 45%,transparent);color:transparent}
+.resume-hint{margin:0;padding:8px 16px;font:13px var(--font-mono);color:var(--muted);border-bottom:1px solid var(--line);background:var(--night)}
+.resume-ask{position:fixed;z-index:2200;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px 0 10px;border:0;border-radius:999px;background:var(--coral);color:var(--on-coral);font:700 14px var(--font-body);cursor:pointer;box-shadow:0 8px 20px -6px #000;animation:rPop .2s cubic-bezier(.2,1.4,.4,1)}
+.resume-ask[hidden]{display:none}
+.resume-ask:hover{filter:brightness(1.08)}
+/* chat beside the resume */
+body.resume-open .kage-chat{z-index:2100}
+@media(min-width:721px){body.resume-open.kage-open .resume-back{padding-right:440px}}
+@media(pointer:coarse),(max-width:720px){.resume-hint{display:none}}

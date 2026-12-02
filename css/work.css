@@ -1,0 +1,23 @@
+/* PROJECTS: the scraping card reveals a mini spider web on hover/focus/tap. */
+.card-spider{position:relative;cursor:default;transition:border-color .25s,box-shadow .25s}
+.card-spider:hover,.card-spider:focus-visible,.card-spider.open{border-color:var(--butter)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--butter) 14%,transparent)}
+.card-spider:focus-visible{outline:3px solid var(--butter);outline-offset:4px}
+.hover-hint{font:12px var(--font-mono);color:var(--butter);opacity:.85;white-space:nowrap}
+.card-spider:hover .hover-hint,.card-spider.open .hover-hint{opacity:0}
+.reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.card-spider:hover .reveal,.card-spider:focus-visible .reveal,.card-spider.open .reveal{grid-template-rows:1fr}
+.reveal-inner{overflow:hidden;min-height:0}
+.reveal-body{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding-top:14px;margin-top:2px;border-top:1px dashed var(--line)}
+.mini-web{flex:0 0 200px;max-width:100%;border-radius:14px;background:var(--deep);border:1px solid var(--line);padding:6px}
+.mini-text{flex:1 1 200px;min-width:0}
+.mini-big{display:block;font:800 36px/1 var(--font-body);color:var(--moon)}
+.mini-sub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.mini-steps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mini-steps li{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13.5px;color:var(--ink)}
+.mini-steps b{color:var(--butter);font-family:var(--font-mono)}
+.sec-perch{display:block}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none}}
+
+/* SKILLS: only the hovered/focused chip glows (not the whole card) */
+#skills span.gloss,#skills .ai-chip,#skills > div:last-child > div > div > span{border:1px solid transparent;transition:border-color .2s,box-shadow .2s,filter .15s}
+#skills span.gloss:hover,#skills span.gloss:focus-visible,#skills span.gloss.on,#skills .ai-chip:hover,#skills > div:last-child > div > div > span:hover{border-color:var(--butter)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--butter) 16%,transparent),0 0 14px color-mix(in srgb,var(--butter) 30%,transparent)}

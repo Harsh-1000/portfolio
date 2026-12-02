@@ -1,0 +1,34 @@
+/* mail feature styles (filled in below) */
+/* contact form */
+.mail-form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;margin-top:6px}
+.mail-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted);flex:none;min-width:0}
+.mf-row label{flex:1 1 200px}
+.mail-form input,.mail-form textarea{font:16px var(--font-body);color:var(--ink);background:color-mix(in srgb,var(--deep) 70%,transparent);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;min-height:48px;width:100%;resize:vertical}
+.mail-form input:focus,.mail-form textarea:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--coral)}
+.mf-row{display:flex;flex-wrap:wrap;gap:12px}
+.mf-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.mf-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.mail-form button[type=submit]{min-height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--coral);color:var(--on-coral);font:600 16px var(--font-body);cursor:pointer}
+.mail-form button[type=submit]:disabled{opacity:.6;cursor:wait}
+.mf-status{font-size:14px;color:var(--muted);flex:1 1 200px}.mf-status.ok{color:var(--ok)}.mf-status.err{color:var(--butter)}
+.mf-status a{color:var(--coral)}
+.mf-note{margin:0;font-size:13px;color:var(--muted)}
+/* sticky note: "sudo hire harsh" */
+.sticky-note{display:block;text-align:left;max-width:260px;margin-top:8px;padding:14px 16px 16px;border:0;border-radius:3px 3px 18px 3px;background:var(--butter);color:var(--c-1d1830);font:15px/1.4 var(--font-body);box-shadow:0 14px 22px -12px #000,inset 0 -18px 18px -18px rgb(0 0 0/.18);transform:rotate(-2.5deg);cursor:pointer;transition:transform .2s}
+.sticky-note:hover,.sticky-note:focus-visible{transform:rotate(0) translateY(-3px)}
+.sticky-note code{display:block;margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--c-1d1830);color:var(--butter);font:600 14px var(--font-mono)}
+.sticky-note.in-scene{font-size:17px;max-width:none;margin:0;z-index:3}
+.sticky-note.in-scene code{font-size:16px}
+.talk-bubble small{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgb(0 0 0/.15);font:600 12px var(--font-mono);color:var(--c-a2452a)}
+/* floating Kage button (phones, where the roaming ninja is hidden) */
+.kage-fab{display:none;position:fixed;right:14px;bottom:14px;z-index:40;min-height:48px;padding:0 18px 0 14px;border:1px solid var(--coral);border-radius:999px;background:var(--night);color:var(--ink);font:600 15px var(--font-body);align-items:center;gap:8px;box-shadow:0 10px 24px -10px #000;cursor:pointer}
+.kage-fab i{display:block;width:12px;height:12px;border-radius:50%;background:var(--coral)}
+/* word chips explained by Kage (js/glossary.js) */
+.gloss{cursor:default;transition:border-color .15s,color .15s,background .15s,filter .15s}
+.gloss:hover,.gloss.on,.gloss:focus-visible{border-color:var(--coral)!important;color:var(--moon)!important;filter:brightness(1.1)}
+.ai-chip{font:14px var(--font-body);padding:5px 10px;border-radius:8px;border:1px solid transparent;background:var(--panel);color:var(--ink)}
+.ai-chips{gap:6px}
+.ai-deskhint{margin:0 0 2px;font:13px var(--font-mono);color:var(--muted)}
+.gloss-tip{position:fixed;z-index:60;max-width:280px;padding:10px 12px;border-radius:12px;background:var(--moon);color:var(--c-1d1830);font:14px/1.4 var(--font-body);box-shadow:0 12px 24px -12px #000;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .2s}
+.gloss-tip.show{opacity:1;transform:none}
+.gloss-tip b{color:var(--c-a2452a)}

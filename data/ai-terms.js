@@ -1,0 +1,31 @@
+/* AI TERMS: shown as chips in the Skills section. Hover / tap a chip to read it in plain words.
+   [term, plain-English meaning]. Edit freely; the order here is the order on the page. */
+window.AI_TERMS = [
+  ["MCP servers", "A standard plug that lets an AI use real tools and data. Think USB for AI."],
+  ["RAG pipelines", "The AI looks things up in your documents first, then answers. Open-book exam, not guessing."],
+  ["AI agents & copilots", "AI that plans steps and uses tools to finish a job, not just chat. A helper that does the task."],
+  ["LLM fine-tuning", "Teaching a general model your own domain with extra examples. Like training a new hire on your work."],
+  ["LoRA / PEFT", "Cheap fine-tuning: train a tiny add-on instead of the whole model. A sticker pack, not a new engine."],
+  ["Small language models", "Compact models that run fast and cheap on narrow jobs. A specialist, not a generalist."],
+  ["Generative AI", "AI that creates new text, code, images or voice instead of just labelling things."],
+  ["LangChain", "A toolkit that chains prompts, tools and data into one AI app. The plumbing between the parts."],
+  ["LangGraph", "Builds agent workflows as a flowchart with loops, memory and checkpoints. A map the agent follows."],
+  ["Agentic workflows", "Several AI steps where the model decides what to do next. A to-do list that writes itself."],
+  ["Multi-agent systems", "A team of specialist AIs that hand work to each other. Like a small crew, each with a role."],
+  ["Tool / function calling", "The model asks your code to run something (search, database, API) and uses the result. AI pressing real buttons."],
+  ["Prompt engineering", "Writing clear instructions so the model answers reliably. Good questions get good answers."],
+  ["Context engineering", "Choosing exactly what the model gets to see before it answers. Right facts in, right answer out."],
+  ["Embeddings & vector search", "Turns text into numbers so similar meanings sit close together. Search by meaning, not exact words."],
+  ["Vector databases", "A database built to find the closest meanings fast. Like a library sorted by topic, not by title."],
+  ["Chunking & reranking", "Cut documents into small pieces, then re-sort the best matches for the question. Keep only the right paragraph."],
+  ["Cosine similarity", "A score for how close two meanings are, from 0 to 1. It is how Kage finds your answer."],
+  ["Hallucination control", "Answer only from trusted sources and say 'I don't know' otherwise. No confident nonsense."],
+  ["Guardrails", "Rules that keep an AI on topic and safe. Lane markers for a model."],
+  ["Human-in-the-loop", "A person approves the risky steps before the AI acts. Autopilot with a pilot."],
+  ["AI evals", "Test sets that score whether answers are right, so quality is measured, not felt."],
+  ["Copilot Studio", "Microsoft's tool for building custom AI assistants inside the Microsoft world."],
+  ["Azure AI Foundry", "Microsoft's cloud platform for building, testing and running AI apps."],
+  ["Claude API", "Anthropic's API to build with Claude: chat, tools, long documents and agents."],
+  ["Agentforce", "Salesforce's platform for AI agents that work on CRM data and customer tasks."],
+  ["Voice AI · Twilio, Vapi", "AI that talks on real phone calls: it listens, thinks and replies out loud."]
+];

@@ -1,0 +1,11 @@
+{
+  "name": "harsh-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Portfolio site + tiny mail endpoint (sudo hire harsh).",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node tests/bot.test.mjs"
+  },
+  "dependencies": { "nodemailer": "^6.9.16" }
+}

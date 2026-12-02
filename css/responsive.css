@@ -1,0 +1,22 @@
+/* RESPONSIVE: phone + large-desktop fixes. Loaded last so it can adjust the inline-styled sections. */
+.site-header{overflow:hidden}
+@media(max-width:720px){
+  .hdr{padding:8px 12px!important;gap:4px 10px!important}
+  .hdr>a:first-child{flex:1}
+  .hdr-resume{order:2;width:44px;padding:0!important;justify-content:center}
+  .hdr-resume span{display:none}
+  .hdr-nav{order:3;flex:1 0 100%!important;flex-wrap:nowrap!important;overflow-x:auto;gap:0!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -4px}
+  .hdr-nav::-webkit-scrollbar{display:none}
+  .hdr-nav a{white-space:nowrap;padding:8px 10px!important;font-size:15px}
+  html{scroll-padding-top:96px}
+}
+@media(max-width:720px){
+  /* the roaming ninja and his speech bubbles cover headings on phones: swap them for a button that opens the chat */
+  #ninja-layer{display:none!important}
+  .kage-fab{display:inline-flex}
+  body.kage-open .kage-fab{display:none}
+  .kage-chat{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(78vh,640px)}
+  .sticky-note{max-width:none}
+}
+@media(max-width:420px){.cred-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:900px){.skill-wide{grid-column:span 2}}

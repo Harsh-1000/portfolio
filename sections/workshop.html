@@ -1,0 +1,643 @@
+<section id="workshop" class="sc-workshop" aria-label="Agent workshop">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 24px"><div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px"><span style="font: 13px var(--font-mono); color: var(--coral)">03 — AGENTS AT WORK</span><h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 800; color: var(--moon)">The crew never stops working</h2><p style="margin: 0; font-size: 17px; color: var(--muted); max-width: 60ch">Six small agents, one workshop. Hover or tap an agent to hear what it does.</p></div></div>
+<div class="scene scene-d scene-scroll" data-w="1440" data-h="900" data-min="0.55" data-fit="vh" style="--scene-bg: var(--night)"><div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: var(--night); font-family: var(--font-body); color: var(--ink)"><i class="perch" data-perch aria-hidden="true" style="position:absolute;left:150px;top:100px;width:1140px;height:0"></i><i class="perch" data-perch style="position:absolute;left:150px;top:285px;width:130px;height:0"></i><i class="perch" data-perch style="position:absolute;left:440px;top:232px;width:175px;height:0"></i><i class="perch" data-perch style="position:absolute;left:800px;top:252px;width:110px;height:0"></i><i class="perch" data-perch style="position:absolute;left:340px;top:708px;width:660px;height:0"></i><i class="perch" data-perch style="position:absolute;left:1130px;top:702px;width:250px;height:0"></i>
+<svg aria-hidden="true" width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; inset: 0">
+<defs>
+<linearGradient id="wsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c-131735)"></stop><stop offset="1" stop-color="var(--c-2c2a66)"></stop></linearGradient>
+<linearGradient id="wsDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c-4d3b52)"></stop><stop offset="1" stop-color="var(--c-2b2140)"></stop></linearGradient>
+<radialGradient id="wsBlue" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="var(--sky)" stop-opacity="0.6"></stop><stop offset="1" stop-color="var(--sky)" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="wsMint" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="var(--mint)" stop-opacity="0.55"></stop><stop offset="1" stop-color="var(--mint)" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="wsWarm" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="var(--butter)" stop-opacity="0.5"></stop><stop offset="1" stop-color="var(--butter)" stop-opacity="0"></stop></radialGradient>
+</defs>
+<rect width="1440" height="900" fill="url(#wsSky)"></rect>
+<g fill="var(--moon)"><circle cx="300" cy="210" r="1.3" opacity="0.5"></circle><circle cx="900" cy="230" r="1.2" opacity="0.5"></circle><circle cx="1100" cy="200" r="1.5" opacity="0.6"></circle><circle cx="640" cy="215" r="1" opacity="0.4"></circle></g>
+<path d="M40 540 L40 430 L140 380 L260 420 L380 360 L520 410 L660 370 L800 420 L940 380 L1080 420 L1220 370 L1400 430 L1400 540 Z" fill="var(--c-221d47)"></path>
+
+<path d="M0 0 H1440 V46 Q720 120 0 46 Z" fill="var(--c-2a1d3a)"></path>
+<path d="M0 46 Q720 120 1440 46 L1440 58 Q720 132 0 58 Z" fill="var(--c-c95e3a)"></path>
+<rect x="24" y="50" width="34" height="850" fill="var(--c-2e1f2a)"></rect><rect x="1382" y="50" width="34" height="850" fill="var(--c-2e1f2a)"></rect>
+<path d="M60 80 Q720 200 1380 80" stroke="var(--c-4a4566)" stroke-width="2" fill="none"></path>
+<g fill="var(--butter)"><circle class="twk" cx="192" cy="102" r="5"></circle><circle class="twk2" cx="324" cy="118" r="5"></circle><circle class="twk" cx="456" cy="130" r="5"></circle><circle class="twk2" cx="588" cy="138" r="5"></circle><circle class="twk" cx="720" cy="140" r="5"></circle><circle class="twk2" cx="852" cy="138" r="5"></circle><circle class="twk" cx="984" cy="130" r="5"></circle><circle class="twk2" cx="1116" cy="118" r="5"></circle><circle class="twk" cx="1248" cy="102" r="5"></circle></g>
+<g transform="translate(100 60)"><g class="sway"><line x1="0" y1="0" x2="0" y2="46" stroke="var(--c-8a6a50)" stroke-width="2"></line><rect x="-14" y="46" width="28" height="38" rx="11" fill="var(--coral)"></rect><rect x="-10" y="52" width="20" height="26" rx="8" fill="var(--c-ffd9b8)" opacity="0.6"></rect></g></g>
+<g transform="translate(1340 60)"><g class="sway"><line x1="0" y1="0" x2="0" y2="46" stroke="var(--c-8a6a50)" stroke-width="2"></line><rect x="-14" y="46" width="28" height="38" rx="11" fill="var(--coral)"></rect><rect x="-10" y="52" width="20" height="26" rx="8" fill="var(--c-ffd9b8)" opacity="0.6"></rect></g></g>
+
+<path d="M40 540 L1400 540 L1440 900 L0 900 Z" fill="url(#wsDeck)"></path>
+<g stroke="color-mix(in srgb, var(--black) 20%, transparent)" stroke-width="2"><line x1="34" y1="600" x2="1406" y2="600"></line><line x1="26" y1="670" x2="1414" y2="670"></line><line x1="16" y1="760" x2="1424" y2="760"></line><line x1="6" y1="850" x2="1434" y2="850"></line></g>
+
+<circle cx="215" cy="420" r="160" fill="url(#wsMint)"></circle>
+<rect x="134" y="262" width="164" height="24" rx="4" fill="var(--c-120d20)" stroke="var(--mint)" stroke-opacity="0.7"></rect>
+<text x="216" y="279" text-anchor="middle" font-family="var(--font-pixel)" font-size="13" fill="var(--mint)">MCP SERVERS</text>
+<rect x="110" y="292" width="100" height="258" rx="6" fill="var(--panel)"></rect>
+<rect x="218" y="292" width="100" height="258" rx="6" fill="var(--panel)"></rect>
+<g fill="var(--bot-shade)">
+<rect x="118" y="304" width="84" height="30" rx="3"></rect><rect x="118" y="342" width="84" height="30" rx="3"></rect><rect x="118" y="380" width="84" height="30" rx="3"></rect><rect x="118" y="418" width="84" height="30" rx="3"></rect><rect x="118" y="456" width="84" height="30" rx="3"></rect><rect x="118" y="494" width="84" height="30" rx="3"></rect>
+<rect x="226" y="304" width="84" height="30" rx="3"></rect><rect x="226" y="342" width="84" height="30" rx="3"></rect><rect x="226" y="380" width="84" height="30" rx="3"></rect><rect x="226" y="418" width="84" height="30" rx="3"></rect><rect x="226" y="456" width="84" height="30" rx="3"></rect><rect x="226" y="494" width="84" height="30" rx="3"></rect>
+</g>
+<g stroke="var(--bot-trim)" stroke-width="2"><line x1="150" y1="312" x2="196" y2="312"></line><line x1="150" y1="318" x2="196" y2="318"></line><line x1="150" y1="350" x2="196" y2="350"></line><line x1="150" y1="388" x2="196" y2="388"></line><line x1="150" y1="426" x2="196" y2="426"></line><line x1="150" y1="464" x2="196" y2="464"></line><line x1="150" y1="502" x2="196" y2="502"></line><line x1="258" y1="312" x2="304" y2="312"></line><line x1="258" y1="350" x2="304" y2="350"></line><line x1="258" y1="388" x2="304" y2="388"></line><line x1="258" y1="426" x2="304" y2="426"></line><line x1="258" y1="464" x2="304" y2="464"></line><line x1="258" y1="502" x2="304" y2="502"></line></g>
+<g fill="var(--mint)">
+<circle class="ledA" cx="128" cy="319" r="3.5"></circle><circle class="ledB" cx="140" cy="319" r="3.5"></circle><circle class="ledC" cx="128" cy="357" r="3.5"></circle><circle class="ledA" cx="140" cy="395" r="3.5"></circle><circle class="ledB" cx="128" cy="433" r="3.5"></circle><circle class="ledC" cx="140" cy="471" r="3.5"></circle><circle class="ledA" cx="128" cy="509" r="3.5"></circle>
+<circle class="ledB" cx="236" cy="319" r="3.5"></circle><circle class="ledC" cx="248" cy="357" r="3.5"></circle><circle class="ledA" cx="236" cy="395" r="3.5"></circle><circle class="ledB" cx="248" cy="433" r="3.5"></circle><circle class="ledA" cx="236" cy="471" r="3.5"></circle><circle class="ledC" cx="248" cy="509" r="3.5"></circle>
+</g>
+<g fill="var(--coral)"><circle class="ledC" cx="140" cy="357" r="3"></circle><circle class="ledA" cx="248" cy="395" r="3"></circle></g>
+<path d="M200 300 Q215 330 230 300" stroke="var(--sky)" stroke-width="3" fill="none"></path>
+<path d="M196 300 Q215 345 236 300" stroke="var(--coral)" stroke-width="3" fill="none"></path>
+<path d="M316 280 Q350 250 330 220" stroke="var(--mint)" stroke-width="3" fill="none"></path>
+<rect x="312" y="450" width="10" height="26" rx="2" fill="var(--mint)" class="pulse"></rect>
+<path class="cable" d="M318 463 Q300 520 250 548" stroke="var(--mint)" stroke-width="4" fill="none" stroke-linecap="round"></path>
+<g transform="translate(318 462)"><g class="spark"><path d="M0 -10 V-4 M0 4 V10 M-10 0 H-4 M4 0 H10" stroke="var(--butter)" stroke-width="2.5" stroke-linecap="round"></path></g></g>
+<g transform="translate(312 456)"><g class="spark2"><path d="M-7 -7 L-3 -3 M3 3 L7 7 M7 -7 L3 -3 M-3 3 L-7 7" stroke="var(--moon)" stroke-width="2" stroke-linecap="round"></path></g></g>
+
+<circle cx="525" cy="400" r="150" fill="url(#wsBlue)"></circle>
+<rect x="460" y="208" width="130" height="24" rx="4" fill="var(--c-120d20)" stroke="var(--sky)" stroke-opacity="0.7"></rect>
+<text x="525" y="225" text-anchor="middle" font-family="var(--font-pixel)" font-size="13" fill="var(--sky)">RAG LIBRARY</text>
+<rect x="420" y="240" width="210" height="310" rx="6" fill="var(--c-5a3f33)"></rect>
+<rect x="430" y="250" width="190" height="290" fill="var(--c-3e2b23)"></rect>
+<g fill="var(--c-5a3f33)"><rect x="430" y="318" width="190" height="7"></rect><rect x="430" y="392" width="190" height="7"></rect><rect x="430" y="466" width="190" height="7"></rect></g>
+<g>
+<rect x="436" y="262" width="12" height="56" fill="var(--sky)" class="glow"></rect><rect x="450" y="270" width="10" height="48" fill="var(--c-6f86b8)"></rect><rect x="462" y="258" width="15" height="60" fill="var(--c-9a7ac4)"></rect><rect x="479" y="266" width="11" height="52" fill="var(--c-d9cfb8)"></rect><rect x="492" y="262" width="14" height="56" fill="var(--sky)" class="glow"></rect><rect x="522" y="272" width="10" height="46" fill="var(--c-6f86b8)" transform="rotate(-14 527 318)"></rect><rect x="540" y="262" width="13" height="56" fill="var(--coral)"></rect><rect x="556" y="268" width="11" height="50" fill="var(--sky)"></rect><rect x="572" y="260" width="15" height="58" fill="var(--c-9a7ac4)"></rect><rect x="592" y="266" width="12" height="52" fill="var(--c-d9cfb8)"></rect>
+<rect x="436" y="338" width="14" height="54" fill="var(--c-d9cfb8)"></rect><rect x="452" y="344" width="11" height="48" fill="var(--sky)" class="glow"></rect><rect x="465" y="334" width="16" height="58" fill="var(--c-6f86b8)"></rect><rect x="483" y="340" width="12" height="52" fill="var(--c-9a7ac4)"></rect><rect x="497" y="336" width="13" height="56" fill="var(--sky)"></rect><rect x="514" y="344" width="11" height="48" fill="var(--coral)"></rect><rect x="527" y="338" width="15" height="54" fill="var(--c-d9cfb8)"></rect><rect x="572" y="340" width="13" height="52" fill="var(--sky)" class="glow"></rect><rect x="588" y="336" width="14" height="56" fill="var(--c-6f86b8)"></rect>
+<rect x="436" y="410" width="13" height="56" fill="var(--c-9a7ac4)"></rect><rect x="451" y="416" width="12" height="50" fill="var(--sky)" class="glow"></rect><rect x="465" y="412" width="15" height="54" fill="var(--c-d9cfb8)"></rect><rect x="482" y="418" width="11" height="48" fill="var(--c-6f86b8)"></rect><rect x="495" y="408" width="14" height="58" fill="var(--coral)"></rect><rect x="511" y="414" width="12" height="52" fill="var(--sky)"></rect><rect x="525" y="410" width="15" height="56" fill="var(--c-9a7ac4)"></rect><rect x="542" y="416" width="12" height="50" fill="var(--sky)" class="glow"></rect><rect x="556" y="412" width="14" height="54" fill="var(--c-d9cfb8)"></rect>
+<rect x="440" y="484" width="40" height="10" fill="var(--c-6f86b8)"></rect><rect x="444" y="494" width="36" height="10" fill="var(--sky)"></rect><rect x="438" y="504" width="44" height="10" fill="var(--c-d9cfb8)"></rect>
+</g>
+<g stroke="var(--c-8a6a50)" stroke-width="5" stroke-linecap="round"><line x1="600" y1="252" x2="644" y2="548"></line><line x1="628" y1="250" x2="672" y2="546"></line></g>
+<g stroke="var(--c-8a6a50)" stroke-width="4"><line x1="606" y1="292" x2="634" y2="290"></line><line x1="612" y1="336" x2="640" y2="334"></line><line x1="619" y1="380" x2="647" y2="378"></line><line x1="625" y1="424" x2="653" y2="422"></line><line x1="632" y1="468" x2="660" y2="466"></line><line x1="638" y1="512" x2="666" y2="510"></line></g>
+<g transform="translate(590 420)">
+<g class="page"><rect x="0" y="0" width="16" height="20" rx="2" fill="var(--c-bfe1ff)"></rect></g>
+<g class="page2"><rect x="0" y="0" width="16" height="20" rx="2" fill="var(--c-bfe1ff)"></rect></g>
+<g class="page3"><rect x="0" y="0" width="16" height="20" rx="2" fill="var(--c-bfe1ff)"></rect></g>
+</g>
+<rect x="640" y="552" width="140" height="12" rx="3" fill="var(--c-6a4a3a)"></rect>
+<rect x="652" y="564" width="8" height="40" fill="var(--c-4e362b)"></rect><rect x="760" y="564" width="8" height="40" fill="var(--c-4e362b)"></rect>
+<circle cx="710" cy="528" r="44" fill="url(#wsBlue)" class="glow"></circle>
+<circle cx="710" cy="528" r="18" fill="var(--c-bfe1ff)"></circle>
+<circle cx="710" cy="528" r="26" fill="none" stroke="var(--sky)" stroke-width="2" stroke-dasharray="4 6" class="roller"></circle>
+<text x="710" y="584" text-anchor="middle" font-family="var(--font-pixel)" font-size="13" fill="var(--sky)">CONTEXT</text>
+
+<rect x="790" y="250" width="124" height="300" rx="14" fill="var(--coral)"></rect>
+<path d="M780 258 L852 222 L924 258 Z" fill="var(--c-c95e3a)"></path>
+<rect x="818" y="228" width="68" height="20" rx="4" fill="var(--c-120d20)"></rect>
+<text x="852" y="243" text-anchor="middle" font-family="var(--font-pixel)" font-size="13" fill="var(--peach)">CALLS</text>
+<rect x="806" y="276" width="92" height="140" rx="8" fill="var(--c-2a1d3a)"></rect>
+<rect x="814" y="284" width="76" height="40" rx="5" fill="var(--c-ffd9b8)" opacity="0.35"></rect>
+<rect x="848" y="340" width="12" height="40" rx="5" fill="var(--c-14142a)"></rect>
+<path d="M854 380 Q854 400 830 406" stroke="var(--c-14142a)" stroke-width="3" fill="none"></path>
+<rect x="800" y="428" width="104" height="10" fill="var(--c-c95e3a)"></rect>
+<rect x="926" y="318" width="84" height="74" rx="8" fill="var(--c-120d20)" stroke="var(--peach)" stroke-opacity="0.6"></rect>
+<text x="940" y="344" font-family="var(--font-mono)" font-size="13" fill="var(--c-efe4c9)">IN</text>
+<text x="940" y="372" font-family="var(--font-mono)" font-size="13" fill="var(--c-efe4c9)">OUT</text>
+<circle class="pulse" cx="990" cy="340" r="5" fill="var(--c-9fd8a8)"></circle>
+<circle class="ledB" cx="990" cy="368" r="5" fill="var(--peach)"></circle>
+<g transform="translate(822 502)">
+<path class="ring" d="M0 -10 Q-8 0 0 10" stroke="var(--peach)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<path class="ring2" d="M0 -10 Q-8 0 0 10" stroke="var(--peach)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<path class="ring3" d="M0 -10 Q-8 0 0 10" stroke="var(--peach)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+</g>
+
+<rect x="330" y="712" width="680" height="36" rx="18" fill="var(--panel)"></rect>
+<rect x="340" y="708" width="660" height="6" rx="3" fill="var(--bot-trim)"></rect>
+<g transform="translate(352 730)"><g class="roller"><circle r="11" fill="var(--bot-shade)"></circle><line x1="-9" y1="0" x2="9" y2="0" stroke="var(--steel)" stroke-width="2"></line></g></g>
+<g transform="translate(452 730)"><g class="roller"><circle r="11" fill="var(--bot-shade)"></circle><line x1="-9" y1="0" x2="9" y2="0" stroke="var(--steel)" stroke-width="2"></line></g></g>
+<g transform="translate(552 730)"><g class="roller"><circle r="11" fill="var(--bot-shade)"></circle><line x1="-9" y1="0" x2="9" y2="0" stroke="var(--steel)" stroke-width="2"></line></g></g>
+<g transform="translate(652 730)"><g class="roller"><circle r="11" fill="var(--bot-shade)"></circle><line x1="-9" y1="0" x2="9" y2="0" stroke="var(--steel)" stroke-width="2"></line></g></g>
+<g transform="translate(752 730)"><g class="roller"><circle r="11" fill="var(--bot-shade)"></circle><line x1="-9" y1="0" x2="9" y2="0" stroke="var(--steel)" stroke-width="2"></line></g></g>
+<g transform="translate(852 730)"><g class="roller"><circle r="11" fill="var(--bot-shade)"></circle><line x1="-9" y1="0" x2="9" y2="0" stroke="var(--steel)" stroke-width="2"></line></g></g>
+<g transform="translate(952 730)"><g class="roller"><circle r="11" fill="var(--bot-shade)"></circle><line x1="-9" y1="0" x2="9" y2="0" stroke="var(--steel)" stroke-width="2"></line></g></g>
+<g transform="translate(350 672)"><g class="slide"><rect width="44" height="36" rx="5" fill="var(--lilac)"></rect><text x="22" y="23" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--c-3a2a66)">&lt;/&gt;</text></g><g class="slide s2"><rect width="44" height="36" rx="5" fill="var(--lilac)"></rect><text x="22" y="23" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--c-3a2a66)">&lt;/&gt;</text></g><g class="slide s3"><rect width="44" height="36" rx="5" fill="var(--c-b393f5)"></rect><text x="22" y="23" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--c-3a2a66)">&lt;/&gt;</text></g><g class="slide s4"><rect width="44" height="36" rx="5" fill="var(--lilac)"></rect><text x="22" y="23" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--c-3a2a66)">&lt;/&gt;</text></g></g>
+<rect x="540" y="618" width="124" height="94" rx="12" fill="var(--bot-shade)"></rect>
+<rect x="540" y="668" width="124" height="44" fill="var(--c-120d20)"></rect>
+<rect x="548" y="628" width="108" height="30" rx="6" fill="var(--panel)"></rect>
+<text x="602" y="648" text-anchor="middle" font-family="var(--font-pixel)" font-size="13" fill="var(--butter)">BUILD</text>
+<g transform="translate(602 606)"><g class="roller" style="animation-duration:2s"><circle r="15" fill="var(--butter)"></circle><g fill="var(--butter)"><rect x="-4" y="-21" width="8" height="8" rx="1"></rect><rect x="-4" y="13" width="8" height="8" rx="1"></rect><rect x="-21" y="-4" width="8" height="8" rx="1"></rect><rect x="13" y="-4" width="8" height="8" rx="1"></rect></g><circle r="6" fill="var(--bot-shade)"></circle></g></g>
+<circle class="ledA" cx="652" cy="626" r="4" fill="var(--c-9fd8a8)"></circle>
+<rect x="758" y="636" width="8" height="76" fill="var(--bot-trim)"></rect><rect x="834" y="636" width="8" height="76" fill="var(--bot-trim)"></rect>
+<rect x="752" y="626" width="96" height="18" rx="5" fill="var(--panel)"></rect>
+<circle class="tl" cx="782" cy="635" r="5" fill="var(--c-9fd8a8)"></circle><circle class="tl t2" cx="800" cy="635" r="5" fill="var(--c-9fd8a8)"></circle><circle class="tl t3" cx="818" cy="635" r="5" fill="var(--c-9fd8a8)"></circle>
+<text x="800" y="618" text-anchor="middle" font-family="var(--font-pixel)" font-size="13" fill="var(--c-9fd8a8)">TESTS</text>
+<rect x="1006" y="700" width="116" height="14" rx="4" fill="var(--bot-shade)"></rect>
+<g stroke="var(--bot-trim)" stroke-width="4"><line x1="1020" y1="700" x2="1020" y2="620"></line><line x1="1020" y1="640" x2="1046" y2="640"></line><line x1="1020" y1="670" x2="1046" y2="670"></line></g>
+<g fill="var(--c-cfd3ea)" opacity="0.5"><circle class="puff" cx="1050" cy="700" r="12"></circle><circle class="puff p2" cx="1080" cy="702" r="10"></circle></g>
+<g transform="translate(1064 640)"><g class="launch">
+<path class="flame" d="M-8 56 L0 78 L8 56 Z" fill="var(--butter)"></path>
+<path d="M0 0 Q14 16 14 40 L14 56 L-14 56 L-14 40 Q-14 16 0 0 Z" fill="var(--moon)"></path>
+<circle cx="0" cy="28" r="6" fill="var(--sky)" stroke="var(--bot-shade)" stroke-width="2"></circle>
+<path d="M-14 42 L-22 58 L-14 56 Z M14 42 L22 58 L14 56 Z" fill="var(--coral)"></path>
+</g></g>
+<path d="M1012 540 q0 -18 18 -18 q6 -16 26 -12 q14 -12 30 2 q20 0 20 18 q10 8 0 16 l-86 0 q-12 -2 -8 -6 Z" fill="var(--bot-shade)" stroke="var(--lilac)" stroke-opacity="0.6"></path>
+<text x="1060" y="542" text-anchor="middle" font-family="var(--font-pixel)" font-size="13" fill="var(--c-9fd8a8)">LIVE ✓</text>
+<text x="1064" y="740" text-anchor="middle" font-family="var(--font-pixel)" font-size="13" fill="var(--lilac)">DEPLOY</text>
+
+<rect x="1150" y="140" width="234" height="160" rx="10" fill="var(--paper)"></rect>
+<rect x="1150" y="140" width="234" height="24" rx="10" fill="var(--bot-shade)"></rect>
+<g fill="var(--peach)"><circle cx="1164" cy="152" r="4"></circle></g><circle cx="1178" cy="152" r="4" fill="var(--butter)"></circle><circle cx="1192" cy="152" r="4" fill="var(--c-9fd8a8)"></circle>
+<path d="M1170 228 L1196 204 L1222 228 Z" fill="var(--coral)"></path>
+<rect x="1176" y="228" width="40" height="34" fill="var(--c-c95e3a)"></rect><rect x="1190" y="240" width="12" height="22" fill="var(--c-2a1d3a)"></rect>
+<g fill="var(--paper-shade)"><rect x="1236" y="182" width="128" height="10" rx="3"></rect><rect x="1236" y="202" width="100" height="8" rx="3"></rect><rect x="1236" y="218" width="116" height="8" rx="3"></rect><rect x="1236" y="234" width="84" height="8" rx="3"></rect><rect x="1236" y="256" width="60" height="18" rx="4" fill="var(--sky)"></rect></g>
+<g transform="translate(1152 170)"><rect class="scanl" x="0" y="0" width="230" height="4" fill="var(--butter)" opacity="0.85"></rect></g>
+<g class="hover">
+<polygon class="scan" points="1258,404 1160,300 1374,300 1272,404" fill="var(--butter)" opacity="0.16"></polygon>
+<rect x="1190" y="396" width="40" height="5" rx="2" fill="var(--c-cfd3ea)"></rect><rect x="1300" y="396" width="40" height="5" rx="2" fill="var(--c-cfd3ea)"></rect>
+<ellipse class="prop" cx="1200" cy="392" rx="18" ry="3" fill="var(--c-cfd3ea)"></ellipse><ellipse class="prop" cx="1330" cy="392" rx="18" ry="3" fill="var(--c-cfd3ea)"></ellipse>
+<rect x="1222" y="404" width="86" height="22" rx="9" fill="var(--butter)"></rect>
+<circle cx="1265" cy="432" r="7" fill="var(--panel)"></circle><circle cx="1265" cy="432" r="3" fill="var(--sky)"></circle>
+</g>
+<g transform="translate(1252 444)">
+<g class="drop"><rect width="10" height="10" rx="2" fill="var(--sky)"></rect></g>
+<g class="drop d2"><rect x="12" width="10" height="10" rx="2" fill="var(--butter)"></rect></g>
+<g class="drop d3"><rect x="-12" width="10" height="10" rx="2" fill="var(--lilac)"></rect></g>
+</g>
+<rect x="1200" y="562" width="130" height="34" rx="4" fill="var(--panel)" stroke="var(--sky)" stroke-opacity="0.5"></rect>
+<g stroke="var(--sky)" stroke-opacity="0.45"><line x1="1200" y1="579" x2="1330" y2="579"></line><line x1="1243" y1="562" x2="1243" y2="596"></line><line x1="1286" y1="562" x2="1286" y2="596"></line></g>
+<rect x="1196" y="596" width="138" height="12" rx="4" fill="var(--bot-shade)"></rect>
+<text x="1265" y="626" text-anchor="middle" font-family="var(--font-pixel)" font-size="13" fill="var(--butter)">STRUCTURED</text>
+
+<rect x="1120" y="702" width="270" height="16" rx="4" fill="var(--c-6a4a3a)"></rect>
+<rect x="1134" y="718" width="12" height="70" fill="var(--c-4e362b)"></rect><rect x="1364" y="718" width="12" height="70" fill="var(--c-4e362b)"></rect>
+<g fill="var(--moon)"><rect x="1140" y="690" width="70" height="12" rx="2"></rect><rect x="1144" y="680" width="66" height="10" rx="2" opacity="0.85"></rect><rect x="1146" y="671" width="64" height="9" rx="2" opacity="0.7"></rect></g>
+<rect x="1240" y="686" width="100" height="16" rx="2" fill="var(--moon)"></rect>
+<path class="tick" d="M1278 694 l6 5 l12 -10" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<g transform="translate(1268 648)"><g class="stamp">
+<circle cx="18" cy="0" r="8" fill="var(--c-5a3f33)"></circle><rect x="14" y="6" width="8" height="18" fill="var(--c-5a3f33)"></rect><rect x="2" y="24" width="32" height="12" rx="3" fill="var(--coral)"></rect>
+</g></g>
+
+
+<g fill="var(--butter)"><circle class="fly" cx="380" cy="600" r="2.5"></circle><circle class="fly2" cx="760" cy="640" r="2"></circle><circle class="fly" cx="1080" cy="560" r="2.5"></circle><circle class="fly2" cx="200" cy="640" r="2"></circle><circle class="fly" cx="940" cy="470" r="2"></circle></g>
+</svg>
+
+<div style="position: absolute; left: 326px; top: 418px; transform: scaleX(-1)"><span class="talker" tabindex="0" role="button" data-say="Plugging in Salesforce: Harsh's custom MCP server lets agents work on real CRM data." aria-label="Plugging in Salesforce: Harsh's custom MCP server lets agents work on real CRM data."><div class="bot" style="width: 76px; height: 87px; --d: 0.2s">
+<svg role="img" aria-label="Small AI agent robot" width="100%" height="100%" viewBox="0 0 80 92" style="overflow: visible">
+<ellipse cx="40" cy="88" rx="24" ry="4" fill="color-mix(in srgb, var(--black) 40%, transparent)"></ellipse>
+<g class="bot-body">
+<line x1="40" y1="16" x2="40" y2="6" stroke="var(--c-cfd3ea)" stroke-width="3" stroke-linecap="round"></line>
+<circle class="bot-led" cx="40" cy="5" r="4" fill="var(--coral)"></circle>
+<rect x="28" y="70" width="8" height="12" rx="4" fill="var(--mint)"></rect>
+<rect x="44" y="70" width="8" height="12" rx="4" fill="var(--mint)"></rect>
+<rect x="10" y="15" width="60" height="52" rx="24" fill="var(--mint)"></rect>
+<rect x="10" y="15" width="60" height="26" rx="20" fill="var(--white)" opacity="0.22"></rect>
+<rect x="19" y="26" width="42" height="26" rx="11" fill="var(--panel)"></rect>
+<g class="bot-blink" opacity="1">
+<ellipse cx="32" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+<ellipse cx="48" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+</g>
+<path opacity="0" d="M27 40q5-7 10 0M43 40q5-7 10 0" stroke="var(--eye)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<ellipse cx="20" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<ellipse cx="60" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<g opacity="0">
+<rect x="24" y="58" width="32" height="9" rx="2" fill="var(--bot-shade)"></rect>
+<rect x="20" y="66" width="40" height="5" rx="2" fill="var(--bot-trim)"></rect>
+<rect x="36" y="60" width="8" height="4" rx="1" fill="var(--sky)" opacity="0.8"></rect>
+</g>
+<g opacity="0">
+<circle class="bot-type" cx="26" cy="66" r="4.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle class="bot-type2" cx="54" cy="66" r="4.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="67" cy="56" r="4.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="1">
+<circle cx="13" cy="56" r="4.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-reach">
+<rect x="62" y="43" width="18" height="7" rx="3.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="81" cy="46.5" r="5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="0">
+<rect x="7" y="18" width="7" height="24" rx="3.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<rect x="66" y="18" width="7" height="24" rx="3.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="10.5" cy="16" r="5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="69.5" cy="16" r="5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-wave">
+<rect x="64" y="22" width="7" height="24" rx="3.5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="67.5" cy="20" r="5" fill="var(--mint)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="1">
+<path d="M14 27 Q40 -4 66 27 Z" fill="var(--butter)"></path>
+<rect x="8" y="24" width="64" height="5" rx="2.5" fill="var(--c-e0b54a)"></rect>
+<rect x="37" y="6" width="6" height="18" rx="3" fill="var(--c-e0b54a)"></rect>
+</g>
+<g opacity="0">
+<path d="M12 34 Q40 0 68 34" stroke="var(--bot-shade)" stroke-width="5" fill="none"></path>
+<rect x="5" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<rect x="65" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<path d="M10 44 Q12 58 26 58" stroke="var(--bot-shade)" stroke-width="3" fill="none"></path>
+<circle cx="28" cy="58" r="3.5" fill="var(--coral)"></circle>
+</g>
+<g opacity="0">
+<rect x="12" y="19" width="56" height="5" rx="2.5" fill="var(--bot-shade)"></rect>
+<circle cx="31" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+<circle cx="49" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+</g>
+<g opacity="0">
+<path d="M14 25 Q40 2 66 25 Z" fill="var(--coral)"></path>
+<path d="M44 22 L80 26 L64 29 Z" fill="var(--c-c95e3a)"></path>
+</g>
+</g>
+</svg>
+</div></span></div>
+<div class="walk" style="position: absolute; left: 512px; top: 380px; width: 72px; display: flex; flex-direction: column; align-items: center">
+<svg aria-hidden="true" width="70" height="30" viewBox="0 0 70 30"><rect x="8" y="16" width="54" height="10" rx="2" fill="var(--c-6f86b8)"></rect><rect x="12" y="7" width="48" height="10" rx="2" fill="var(--sky)"></rect><rect x="16" y="0" width="40" height="8" rx="2" fill="var(--c-d9cfb8)"></rect></svg>
+<div style="margin-top: -12px"><span class="talker" tabindex="0" role="button" data-say="Fetching context: RAG pipelines get the right facts before any answer." aria-label="Fetching context: RAG pipelines get the right facts before any answer."><div class="bot" style="width: 70px; height: 80px; --d: 0.6s">
+<svg role="img" aria-label="Small AI agent robot" width="100%" height="100%" viewBox="0 0 80 92" style="overflow: visible">
+<ellipse cx="40" cy="88" rx="24" ry="4" fill="color-mix(in srgb, var(--black) 40%, transparent)"></ellipse>
+<g class="bot-body">
+<line x1="40" y1="16" x2="40" y2="6" stroke="var(--c-cfd3ea)" stroke-width="3" stroke-linecap="round"></line>
+<circle class="bot-led" cx="40" cy="5" r="4" fill="var(--coral)"></circle>
+<rect x="28" y="70" width="8" height="12" rx="4" fill="var(--sky)"></rect>
+<rect x="44" y="70" width="8" height="12" rx="4" fill="var(--sky)"></rect>
+<rect x="10" y="15" width="60" height="52" rx="24" fill="var(--sky)"></rect>
+<rect x="10" y="15" width="60" height="26" rx="20" fill="var(--white)" opacity="0.22"></rect>
+<rect x="19" y="26" width="42" height="26" rx="11" fill="var(--panel)"></rect>
+<g class="bot-blink" opacity="1">
+<ellipse cx="32" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+<ellipse cx="48" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+</g>
+<path opacity="0" d="M27 40q5-7 10 0M43 40q5-7 10 0" stroke="var(--eye)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<ellipse cx="20" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<ellipse cx="60" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<g opacity="0">
+<rect x="24" y="58" width="32" height="9" rx="2" fill="var(--bot-shade)"></rect>
+<rect x="20" y="66" width="40" height="5" rx="2" fill="var(--bot-trim)"></rect>
+<rect x="36" y="60" width="8" height="4" rx="1" fill="var(--sky)" opacity="0.8"></rect>
+</g>
+<g opacity="0">
+<circle class="bot-type" cx="26" cy="66" r="4.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle class="bot-type2" cx="54" cy="66" r="4.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="67" cy="56" r="4.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-reach">
+<rect x="62" y="43" width="18" height="7" rx="3.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="81" cy="46.5" r="5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="1">
+<rect x="7" y="18" width="7" height="24" rx="3.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<rect x="66" y="18" width="7" height="24" rx="3.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="10.5" cy="16" r="5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="69.5" cy="16" r="5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-wave">
+<rect x="64" y="22" width="7" height="24" rx="3.5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="67.5" cy="20" r="5" fill="var(--sky)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="0">
+<path d="M14 27 Q40 -4 66 27 Z" fill="var(--butter)"></path>
+<rect x="8" y="24" width="64" height="5" rx="2.5" fill="var(--c-e0b54a)"></rect>
+<rect x="37" y="6" width="6" height="18" rx="3" fill="var(--c-e0b54a)"></rect>
+</g>
+<g opacity="0">
+<path d="M12 34 Q40 0 68 34" stroke="var(--bot-shade)" stroke-width="5" fill="none"></path>
+<rect x="5" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<rect x="65" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<path d="M10 44 Q12 58 26 58" stroke="var(--bot-shade)" stroke-width="3" fill="none"></path>
+<circle cx="28" cy="58" r="3.5" fill="var(--coral)"></circle>
+</g>
+<g opacity="0">
+<rect x="12" y="19" width="56" height="5" rx="2.5" fill="var(--bot-shade)"></rect>
+<circle cx="31" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+<circle cx="49" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+</g>
+<g opacity="0">
+<path d="M14 25 Q40 2 66 25 Z" fill="var(--coral)"></path>
+<path d="M44 22 L80 26 L64 29 Z" fill="var(--c-c95e3a)"></path>
+</g>
+</g>
+</svg>
+</div></span></div>
+</div>
+<div style="position: absolute; left: 812px; top: 456px"><span class="talker" tabindex="0" role="button" data-say="On a sales call: the voice agent runs inbound and outbound calls with Twilio and Vapi." aria-label="On a sales call: the voice agent runs inbound and outbound calls with Twilio and Vapi."><div class="bot" style="width: 80px; height: 92px; --d: 1.0s">
+<svg role="img" aria-label="Small AI agent robot" width="100%" height="100%" viewBox="0 0 80 92" style="overflow: visible">
+<ellipse cx="40" cy="88" rx="24" ry="4" fill="color-mix(in srgb, var(--black) 40%, transparent)"></ellipse>
+<g class="bot-body">
+<line x1="40" y1="16" x2="40" y2="6" stroke="var(--c-cfd3ea)" stroke-width="3" stroke-linecap="round"></line>
+<circle class="bot-led" cx="40" cy="5" r="4" fill="var(--coral)"></circle>
+<rect x="28" y="70" width="8" height="12" rx="4" fill="var(--peach)"></rect>
+<rect x="44" y="70" width="8" height="12" rx="4" fill="var(--peach)"></rect>
+<rect x="10" y="15" width="60" height="52" rx="24" fill="var(--peach)"></rect>
+<rect x="10" y="15" width="60" height="26" rx="20" fill="var(--white)" opacity="0.22"></rect>
+<rect x="19" y="26" width="42" height="26" rx="11" fill="var(--panel)"></rect>
+<g class="bot-blink" opacity="1">
+<ellipse cx="32" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+<ellipse cx="48" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+</g>
+<path opacity="0" d="M27 40q5-7 10 0M43 40q5-7 10 0" stroke="var(--eye)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<ellipse cx="20" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<ellipse cx="60" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<g opacity="0">
+<rect x="24" y="58" width="32" height="9" rx="2" fill="var(--bot-shade)"></rect>
+<rect x="20" y="66" width="40" height="5" rx="2" fill="var(--bot-trim)"></rect>
+<rect x="36" y="60" width="8" height="4" rx="1" fill="var(--sky)" opacity="0.8"></rect>
+</g>
+<g opacity="0">
+<circle class="bot-type" cx="26" cy="66" r="4.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle class="bot-type2" cx="54" cy="66" r="4.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="1">
+<circle cx="13" cy="56" r="4.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="67" cy="56" r="4.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-reach">
+<rect x="62" y="43" width="18" height="7" rx="3.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="81" cy="46.5" r="5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="0">
+<rect x="7" y="18" width="7" height="24" rx="3.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<rect x="66" y="18" width="7" height="24" rx="3.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="10.5" cy="16" r="5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="69.5" cy="16" r="5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-wave">
+<rect x="64" y="22" width="7" height="24" rx="3.5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="67.5" cy="20" r="5" fill="var(--peach)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="0">
+<path d="M14 27 Q40 -4 66 27 Z" fill="var(--butter)"></path>
+<rect x="8" y="24" width="64" height="5" rx="2.5" fill="var(--c-e0b54a)"></rect>
+<rect x="37" y="6" width="6" height="18" rx="3" fill="var(--c-e0b54a)"></rect>
+</g>
+<g opacity="1">
+<path d="M12 34 Q40 0 68 34" stroke="var(--bot-shade)" stroke-width="5" fill="none"></path>
+<rect x="5" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<rect x="65" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<path d="M10 44 Q12 58 26 58" stroke="var(--bot-shade)" stroke-width="3" fill="none"></path>
+<circle cx="28" cy="58" r="3.5" fill="var(--coral)"></circle>
+</g>
+<g opacity="0">
+<rect x="12" y="19" width="56" height="5" rx="2.5" fill="var(--bot-shade)"></rect>
+<circle cx="31" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+<circle cx="49" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+</g>
+<g opacity="0">
+<path d="M14 25 Q40 2 66 25 Z" fill="var(--coral)"></path>
+<path d="M44 22 L80 26 L64 29 Z" fill="var(--c-c95e3a)"></path>
+</g>
+</g>
+</svg>
+</div></span></div>
+<div style="position: absolute; left: 268px; top: 640px"><span class="talker" tabindex="0" role="button" data-say="Shipping a build: event-driven backends on AWS Lambda and SQS, deployed and tested." aria-label="Shipping a build: event-driven backends on AWS Lambda and SQS, deployed and tested."><div class="bot" style="width: 72px; height: 83px; --d: 0.4s">
+<svg role="img" aria-label="Small AI agent robot" width="100%" height="100%" viewBox="0 0 80 92" style="overflow: visible">
+<ellipse cx="40" cy="88" rx="24" ry="4" fill="color-mix(in srgb, var(--black) 40%, transparent)"></ellipse>
+<g class="bot-body">
+<line x1="40" y1="16" x2="40" y2="6" stroke="var(--c-cfd3ea)" stroke-width="3" stroke-linecap="round"></line>
+<circle class="bot-led" cx="40" cy="5" r="4" fill="var(--coral)"></circle>
+<rect x="28" y="70" width="8" height="12" rx="4" fill="var(--lilac)"></rect>
+<rect x="44" y="70" width="8" height="12" rx="4" fill="var(--lilac)"></rect>
+<rect x="10" y="15" width="60" height="52" rx="24" fill="var(--lilac)"></rect>
+<rect x="10" y="15" width="60" height="26" rx="20" fill="var(--white)" opacity="0.22"></rect>
+<rect x="19" y="26" width="42" height="26" rx="11" fill="var(--panel)"></rect>
+<g class="bot-blink" opacity="1">
+<ellipse cx="32" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+<ellipse cx="48" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+</g>
+<path opacity="0" d="M27 40q5-7 10 0M43 40q5-7 10 0" stroke="var(--eye)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<ellipse cx="20" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<ellipse cx="60" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<g opacity="0">
+<rect x="24" y="58" width="32" height="9" rx="2" fill="var(--bot-shade)"></rect>
+<rect x="20" y="66" width="40" height="5" rx="2" fill="var(--bot-trim)"></rect>
+<rect x="36" y="60" width="8" height="4" rx="1" fill="var(--sky)" opacity="0.8"></rect>
+</g>
+<g opacity="0">
+<circle class="bot-type" cx="26" cy="66" r="4.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle class="bot-type2" cx="54" cy="66" r="4.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="67" cy="56" r="4.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="1">
+<circle cx="13" cy="56" r="4.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-reach">
+<rect x="62" y="43" width="18" height="7" rx="3.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="81" cy="46.5" r="5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="0">
+<rect x="7" y="18" width="7" height="24" rx="3.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<rect x="66" y="18" width="7" height="24" rx="3.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="10.5" cy="16" r="5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="69.5" cy="16" r="5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-wave">
+<rect x="64" y="22" width="7" height="24" rx="3.5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="67.5" cy="20" r="5" fill="var(--lilac)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="1">
+<path d="M14 27 Q40 -4 66 27 Z" fill="var(--butter)"></path>
+<rect x="8" y="24" width="64" height="5" rx="2.5" fill="var(--c-e0b54a)"></rect>
+<rect x="37" y="6" width="6" height="18" rx="3" fill="var(--c-e0b54a)"></rect>
+</g>
+<g opacity="0">
+<path d="M12 34 Q40 0 68 34" stroke="var(--bot-shade)" stroke-width="5" fill="none"></path>
+<rect x="5" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<rect x="65" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<path d="M10 44 Q12 58 26 58" stroke="var(--bot-shade)" stroke-width="3" fill="none"></path>
+<circle cx="28" cy="58" r="3.5" fill="var(--coral)"></circle>
+</g>
+<g opacity="0">
+<rect x="12" y="19" width="56" height="5" rx="2.5" fill="var(--bot-shade)"></rect>
+<circle cx="31" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+<circle cx="49" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+</g>
+<g opacity="0">
+<path d="M14 25 Q40 2 66 25 Z" fill="var(--coral)"></path>
+<path d="M44 22 L80 26 L64 29 Z" fill="var(--c-c95e3a)"></path>
+</g>
+</g>
+</svg>
+</div></span></div>
+<div class="hover" style="position: absolute; left: 1234px; top: 340px"><span class="talker" tabindex="0" role="button" data-say="Scraping a site: LLMs turn messy websites into structured data, 200K+ companies deep." aria-label="Scraping a site: LLMs turn messy websites into structured data, 200K+ companies deep."><div class="bot" style="width: 60px; height: 69px; --d: 1.4s">
+<svg role="img" aria-label="Small AI agent robot" width="100%" height="100%" viewBox="0 0 80 92" style="overflow: visible">
+<ellipse cx="40" cy="88" rx="24" ry="4" fill="color-mix(in srgb, var(--black) 40%, transparent)"></ellipse>
+<g class="bot-body">
+<line x1="40" y1="16" x2="40" y2="6" stroke="var(--c-cfd3ea)" stroke-width="3" stroke-linecap="round"></line>
+<circle class="bot-led" cx="40" cy="5" r="4" fill="var(--coral)"></circle>
+<rect x="28" y="70" width="8" height="12" rx="4" fill="var(--butter)"></rect>
+<rect x="44" y="70" width="8" height="12" rx="4" fill="var(--butter)"></rect>
+<rect x="10" y="15" width="60" height="52" rx="24" fill="var(--butter)"></rect>
+<rect x="10" y="15" width="60" height="26" rx="20" fill="var(--white)" opacity="0.22"></rect>
+<rect x="19" y="26" width="42" height="26" rx="11" fill="var(--panel)"></rect>
+<g class="bot-blink" opacity="1">
+<ellipse cx="32" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+<ellipse cx="48" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+</g>
+<path opacity="0" d="M27 40q5-7 10 0M43 40q5-7 10 0" stroke="var(--eye)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<ellipse cx="20" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<ellipse cx="60" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<g opacity="0">
+<rect x="24" y="58" width="32" height="9" rx="2" fill="var(--bot-shade)"></rect>
+<rect x="20" y="66" width="40" height="5" rx="2" fill="var(--bot-trim)"></rect>
+<rect x="36" y="60" width="8" height="4" rx="1" fill="var(--sky)" opacity="0.8"></rect>
+</g>
+<g opacity="0">
+<circle class="bot-type" cx="26" cy="66" r="4.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle class="bot-type2" cx="54" cy="66" r="4.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="1">
+<circle cx="13" cy="56" r="4.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="67" cy="56" r="4.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-reach">
+<rect x="62" y="43" width="18" height="7" rx="3.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="81" cy="46.5" r="5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="0">
+<rect x="7" y="18" width="7" height="24" rx="3.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<rect x="66" y="18" width="7" height="24" rx="3.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="10.5" cy="16" r="5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="69.5" cy="16" r="5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-wave">
+<rect x="64" y="22" width="7" height="24" rx="3.5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="67.5" cy="20" r="5" fill="var(--butter)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="0">
+<path d="M14 27 Q40 -4 66 27 Z" fill="var(--butter)"></path>
+<rect x="8" y="24" width="64" height="5" rx="2.5" fill="var(--c-e0b54a)"></rect>
+<rect x="37" y="6" width="6" height="18" rx="3" fill="var(--c-e0b54a)"></rect>
+</g>
+<g opacity="0">
+<path d="M12 34 Q40 0 68 34" stroke="var(--bot-shade)" stroke-width="5" fill="none"></path>
+<rect x="5" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<rect x="65" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<path d="M10 44 Q12 58 26 58" stroke="var(--bot-shade)" stroke-width="3" fill="none"></path>
+<circle cx="28" cy="58" r="3.5" fill="var(--coral)"></circle>
+</g>
+<g opacity="1">
+<rect x="12" y="19" width="56" height="5" rx="2.5" fill="var(--bot-shade)"></rect>
+<circle cx="31" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+<circle cx="49" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+</g>
+<g opacity="0">
+<path d="M14 25 Q40 2 66 25 Z" fill="var(--coral)"></path>
+<path d="M44 22 L80 26 L64 29 Z" fill="var(--c-c95e3a)"></path>
+</g>
+</g>
+</svg>
+</div></span></div>
+<div style="position: absolute; left: 1160px; top: 612px"><span class="talker" tabindex="0" role="button" data-say="Grading evals: every agent gets checked before it ships." aria-label="Grading evals: every agent gets checked before it ships."><div class="bot" style="width: 74px; height: 85px; --d: 0.8s">
+<svg role="img" aria-label="Small AI agent robot" width="100%" height="100%" viewBox="0 0 80 92" style="overflow: visible">
+<ellipse cx="40" cy="88" rx="24" ry="4" fill="color-mix(in srgb, var(--black) 40%, transparent)"></ellipse>
+<g class="bot-body">
+<line x1="40" y1="16" x2="40" y2="6" stroke="var(--c-cfd3ea)" stroke-width="3" stroke-linecap="round"></line>
+<circle class="bot-led" cx="40" cy="5" r="4" fill="var(--coral)"></circle>
+<rect x="28" y="70" width="8" height="12" rx="4" fill="var(--cloud)"></rect>
+<rect x="44" y="70" width="8" height="12" rx="4" fill="var(--cloud)"></rect>
+<rect x="10" y="15" width="60" height="52" rx="24" fill="var(--cloud)"></rect>
+<rect x="10" y="15" width="60" height="26" rx="20" fill="var(--white)" opacity="0.22"></rect>
+<rect x="19" y="26" width="42" height="26" rx="11" fill="var(--panel)"></rect>
+<g class="bot-blink" opacity="1">
+<ellipse cx="32" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+<ellipse cx="48" cy="38" rx="4" ry="5" fill="var(--eye)"></ellipse>
+</g>
+<path opacity="0" d="M27 40q5-7 10 0M43 40q5-7 10 0" stroke="var(--eye)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<ellipse cx="20" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<ellipse cx="60" cy="56" rx="4" ry="2.5" fill="var(--c-ff7f9a)" opacity="0.55"></ellipse>
+<g opacity="0">
+<rect x="24" y="58" width="32" height="9" rx="2" fill="var(--bot-shade)"></rect>
+<rect x="20" y="66" width="40" height="5" rx="2" fill="var(--bot-trim)"></rect>
+<rect x="36" y="60" width="8" height="4" rx="1" fill="var(--sky)" opacity="0.8"></rect>
+</g>
+<g opacity="0">
+<circle class="bot-type" cx="26" cy="66" r="4.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle class="bot-type2" cx="54" cy="66" r="4.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="67" cy="56" r="4.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="1">
+<circle cx="13" cy="56" r="4.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-reach">
+<rect x="62" y="43" width="18" height="7" rx="3.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="81" cy="46.5" r="5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="0">
+<rect x="7" y="18" width="7" height="24" rx="3.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<rect x="66" y="18" width="7" height="24" rx="3.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="10.5" cy="16" r="5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<circle cx="69.5" cy="16" r="5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+<g opacity="0">
+<circle cx="13" cy="56" r="4.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+<g class="bot-wave">
+<rect x="64" y="22" width="7" height="24" rx="3.5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></rect>
+<circle cx="67.5" cy="20" r="5" fill="var(--cloud)" stroke="color-mix(in srgb, var(--black) 20%, transparent)"></circle>
+</g>
+</g>
+<g opacity="0">
+<path d="M14 27 Q40 -4 66 27 Z" fill="var(--butter)"></path>
+<rect x="8" y="24" width="64" height="5" rx="2.5" fill="var(--c-e0b54a)"></rect>
+<rect x="37" y="6" width="6" height="18" rx="3" fill="var(--c-e0b54a)"></rect>
+</g>
+<g opacity="0">
+<path d="M12 34 Q40 0 68 34" stroke="var(--bot-shade)" stroke-width="5" fill="none"></path>
+<rect x="5" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<rect x="65" y="29" width="10" height="17" rx="4" fill="var(--bot-shade)"></rect>
+<path d="M10 44 Q12 58 26 58" stroke="var(--bot-shade)" stroke-width="3" fill="none"></path>
+<circle cx="28" cy="58" r="3.5" fill="var(--coral)"></circle>
+</g>
+<g opacity="0">
+<rect x="12" y="19" width="56" height="5" rx="2.5" fill="var(--bot-shade)"></rect>
+<circle cx="31" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+<circle cx="49" cy="21" r="7.5" fill="var(--eye)" fill-opacity="0.35" stroke="var(--butter)" stroke-width="3"></circle>
+</g>
+<g opacity="1">
+<path d="M14 25 Q40 2 66 25 Z" fill="var(--coral)"></path>
+<path d="M44 22 L80 26 L64 29 Z" fill="var(--c-c95e3a)"></path>
+</g>
+</g>
+</svg>
+</div></span></div>
+
+<div style="position: absolute; left: 290px; top: 378px; display: inline-flex; gap: 6px; align-items: center; background: color-mix(in srgb, var(--deep) 90.2%, transparent); border: 1px solid var(--mint); border-radius: 999px; padding: 5px 11px; font-size: 13px; white-space: nowrap">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M7 8h10v4a5 5 0 0 1-10 0z M12 17v5"></path></svg>Plugging in Salesforce<span class="dot">.</span><span class="dot2">.</span><span class="dot3">.</span>
+</div>
+<div class="walk" style="position: absolute; left: 488px; top: 344px; display: inline-flex; gap: 6px; align-items: center; background: color-mix(in srgb, var(--deep) 90.2%, transparent); border: 1px solid var(--sky); border-radius: 999px; padding: 5px 11px; font-size: 13px; white-space: nowrap">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Fetching context<span class="dot">.</span><span class="dot2">.</span><span class="dot3">.</span>
+</div>
+<div style="position: absolute; left: 870px; top: 418px; display: inline-flex; gap: 6px; align-items: center; background: color-mix(in srgb, var(--deep) 90.2%, transparent); border: 1px solid var(--peach); border-radius: 999px; padding: 5px 11px; font-size: 13px; white-space: nowrap">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--peach)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>On a sales call<span class="dot">.</span><span class="dot2">.</span><span class="dot3">.</span>
+</div>
+<div style="position: absolute; left: 246px; top: 604px; display: inline-flex; gap: 6px; align-items: center; background: color-mix(in srgb, var(--deep) 90.2%, transparent); border: 1px solid var(--lilac); border-radius: 999px; padding: 5px 11px; font-size: 13px; white-space: nowrap">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--lilac)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>Shipping a build<span class="dot">.</span><span class="dot2">.</span><span class="dot3">.</span>
+</div>
+<div class="hover" style="position: absolute; left: 1100px; top: 360px; display: inline-flex; gap: 6px; align-items: center; background: color-mix(in srgb, var(--deep) 90.2%, transparent); border: 1px solid var(--butter); border-radius: 999px; padding: 5px 11px; font-size: 13px; white-space: nowrap">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--butter)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.6" y2="16.6"></line></svg>Scraping a site<span class="dot">.</span><span class="dot2">.</span><span class="dot3">.</span>
+</div>
+<div style="position: absolute; left: 1150px; top: 800px; display: inline-flex; gap: 6px; align-items: center; background: color-mix(in srgb, var(--deep) 90.2%, transparent); border: 1px solid var(--cloud); border-radius: 999px; padding: 5px 11px; font-size: 13px; white-space: nowrap">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cloud)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Grading evals<span class="dot">.</span><span class="dot2">.</span><span class="dot3">.</span>
+</div>
+
+<button type="button" class="sticky-note in-scene" data-hire style="position: absolute; left: 170px; top: 150px; width: 230px"><b>Want to hire Harsh?</b><br>Type this in the terminal or chat:<code>sudo hire harsh</code></button>
+</div>
+</div></div>
+<div class="scene-hint" aria-hidden="true">swipe the workshop →</div>
+</section>

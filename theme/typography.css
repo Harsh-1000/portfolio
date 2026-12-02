@@ -1,0 +1,7 @@
+/* Fonts. Change the families here (and the @import) to re-type the site. */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Silkscreen&display=swap");
+:root{
+  --font-body: Outfit, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-pixel: Silkscreen, monospace;
+}

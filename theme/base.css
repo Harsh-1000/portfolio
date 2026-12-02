@@ -1,0 +1,8 @@
+/* Page base. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--font-body)}
+a{color:var(--moon)}a:hover{color:var(--white)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

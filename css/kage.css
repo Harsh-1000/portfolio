@@ -1,0 +1,109 @@
+/* KAGE: the ninja sprite (run / jump / idle / hang), his speech bubble, and the chat window.
+   Colors and fonts come from /theme. */
+#ninja-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:hidden;z-index:30}
+.nj,.nj-bubble{font-family:var(--font-body)}
+
+/* ---- sprite ---- */
+.nj{position:absolute;left:0;top:0;width:64px;height:72px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;will-change:transform;-webkit-tap-highlight-color:transparent}
+.nj:focus-visible{outline:3px solid var(--butter);outline-offset:3px;border-radius:12px}
+.nj-sway,.nj-spin{display:block;width:100%;height:100%}
+.nj-spin{transform-origin:50% 55%}
+.nj svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 50%;filter:drop-shadow(0 6px 5px #0007)}
+.nj.left svg{transform:scaleX(-1)}
+.nj svg{transition:filter .25s ease}
+.nj:hover svg{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--coral) 65%,transparent)) drop-shadow(0 6px 5px #0007)}
+.nj .leg,.nj .arm,.nj .scarf,.nj .nj-body{transform-box:fill-box}
+.nj .leg{transform-origin:50% 4%}
+.nj .arm{transform-origin:50% 8%}
+.nj .scarf{transform-origin:100% 50%}
+.nj .nj-body{transform-origin:50% 100%}
+.nj .eyes{transform-box:fill-box;transform-origin:center;animation:njBlink 5s infinite}
+/* idle: breathing + scarf drift */
+.nj.idle .nj-body{animation:njBreath 2.8s ease-in-out infinite}
+.nj.idle .scarf{animation:njScarfIdle 2.4s ease-in-out infinite alternate}
+.nj.idle:hover .nj-body{animation:njHover .6s ease-in-out infinite alternate}
+@keyframes njHover{to{transform:translateY(-3px) scaleY(1.02)}}
+/* run cycle */
+.nj.run .leg.a{animation:njLeg .26s linear infinite alternate}
+.nj.run .leg.b{animation:njLeg .26s linear infinite alternate-reverse}
+.nj.run .arm.a{animation:njArm .26s linear infinite alternate-reverse}
+.nj.run .arm.b{animation:njArm .26s linear infinite alternate}
+.nj.run .nj-body{animation:njBob .13s ease-in-out infinite alternate}
+.nj.run .scarf{animation:njScarf .13s ease-in-out infinite alternate}
+/* mid-air tuck */
+.nj.air .leg.a{transform:rotate(-65deg)}.nj.air .leg.b{transform:rotate(28deg)}
+.nj.air .arm.a{transform:rotate(-155deg)}.nj.air .arm.b{transform:rotate(-125deg)}
+.nj.air .scarf{transform:rotate(-18deg) scaleX(1.35)}
+/* hanging upside down from the rope */
+.nj.hang .nj-spin{transform:rotate(180deg)}
+.nj.hang .nj-sway{transform-origin:50% 8%;animation:njSway 3.4s ease-in-out infinite alternate}
+.nj.hang .leg.a{transform:rotate(-8deg)}.nj.hang .leg.b{transform:rotate(10deg)}
+.nj.hang .arm.a{transform:rotate(14deg)}.nj.hang .arm.b{transform:rotate(-14deg)}
+@keyframes njBreath{50%{transform:scaleY(1.025)}}
+@keyframes njScarfIdle{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+@keyframes njLeg{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}
+@keyframes njArm{from{transform:rotate(-45deg)}to{transform:rotate(45deg)}}
+@keyframes njBob{to{transform:translateY(-2.5px)}}
+@keyframes njScarf{from{transform:rotate(-14deg) scaleX(1.15)}to{transform:rotate(10deg) scaleX(1.3)}}
+@keyframes njSway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes njBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.nj-rope{position:absolute;top:0;width:2px;margin-left:-1px;background:linear-gradient(var(--line-2),var(--muted));opacity:0;transition:opacity .25s;pointer-events:none}
+.nj-rope.show{opacity:1}
+.nj-rope::before{content:"";position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.nj-dust{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--muted);opacity:.7;pointer-events:none;animation:njDust .6s ease-out forwards}
+@keyframes njDust{to{transform:translate(var(--dx),-14px) scale(2);opacity:0}}
+
+/* ---- speech bubble ---- */
+.nj-bubble{position:absolute;left:0;top:0;will-change:opacity,transform;width:min(300px,calc(100% - 16px));box-sizing:border-box;background:color-mix(in srgb,var(--night) 96%,transparent);border:1px solid var(--coral);border-radius:18px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:var(--ink);box-shadow:0 18px 30px -14px #000;opacity:0;transform:translateY(8px) scale(.94);transition:opacity .1s ease,transform .1s ease;pointer-events:none}
+.nj-bubble.show{opacity:1;transform:none;pointer-events:auto;transition:opacity .2s ease,transform .3s cubic-bezier(.2,1.2,.4,1)}
+.nj-bubble b{color:var(--coral)}
+.kage-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kchip{font:13px var(--font-body);padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.kchip:hover,.kchip:focus-visible{border-color:var(--coral);color:var(--moon)}
+.kage-x{position:absolute;top:8px;right:8px;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--night-2);color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:color .15s,border-color .15s,background .15s}
+.kage-x:hover,.kage-x:focus-visible{color:var(--moon);border-color:var(--coral);background:var(--panel)}
+.kage-x::before{content:"";position:absolute;inset:-8px}   /* bigger invisible hit area */
+.nj-bubble:has(.kage-x){padding-right:46px}
+
+/* ---- chat window ---- */
+.kage-chat{position:fixed;right:24px;bottom:24px;width:min(400px,calc(100vw - 32px));height:min(640px,calc(100vh - 48px));box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:14px;background:color-mix(in srgb,var(--deep) 97%,transparent);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -20px #000;z-index:60;font-family:var(--font-body);color:var(--ink);animation:panel .35s cubic-bezier(.2,.8,.2,1)}
+.kage-chat[hidden]{display:none}
+.kc-head{display:flex;align-items:center;gap:10px}
+.kc-av{width:40px;height:40px;flex:none;border-radius:50%;background:var(--night-2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kc-av svg{width:34px;height:30px}
+.kc-name{flex:1;display:flex;flex-direction:column;min-width:0}
+.kc-name b{color:var(--moon)}
+.kc-name span{font-size:13px;color:var(--ok)}
+.kc-btn{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:600 22px/1 var(--font-body);cursor:pointer;transition:border-color .15s,background .15s}
+.kc-btn:hover,.kc-btn:focus-visible{border-color:var(--coral);background:var(--night-2)}
+.kc-btn:hover{border-color:var(--coral)}
+.kc-log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.kmsg{max-width:88%;padding:10px 12px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.kmsg.bot{align-self:flex-start;background:var(--night-2);border-radius:14px 14px 14px 4px}
+.kmsg.me{align-self:flex-end;background:var(--coral);color:var(--on-coral);border-radius:14px 14px 4px 14px}
+.kmsg .ksrc{display:block;margin-top:8px;font:12px var(--font-mono);color:var(--faint)}
+.kmsg .kact{margin-top:8px;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;border:0;background:var(--coral);color:var(--on-coral);font:700 14px var(--font-body);cursor:pointer}
+.kdots{display:inline-flex;gap:4px;padding:4px 0}
+.kdots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:kdot 1s infinite ease-in-out}
+.kdots i:nth-child(2){animation-delay:.15s}.kdots i:nth-child(3){animation-delay:.3s}
+@keyframes kdot{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.kmsg.how{white-space:normal;max-width:100%;background:var(--panel);border:1px solid var(--line)}
+.kmsg.how h4{margin:0 0 4px;font-size:16px;color:var(--moon)}
+.kmsg.how p{margin:0 0 8px}
+.kmsg.how ol{margin:0 0 8px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.kmsg.how li{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--night)}
+.kmsg.how li b{font:700 12px var(--font-mono);color:var(--coral)}
+.kmsg.how .kstat{font:12px var(--font-mono);color:var(--faint)}
+.kmsg.how .kwhy{color:var(--muted)}
+.kc-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow-y:auto;padding-bottom:2px;scrollbar-width:none}
+.kc-chips .kchip:nth-child(6){border-color:var(--coral);color:var(--moon)}
+.kc-chips .kchip{flex:none;padding:7px 12px}
+.kc-in{display:flex;gap:8px;align-items:center;border:1px solid var(--line-2);border-radius:12px;padding:6px 6px 6px 12px}
+.kc-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--white);font:16px var(--font-body)}
+.kc-in button{width:40px;height:40px;border-radius:9px;border:0;background:var(--coral);color:var(--on-coral);font-weight:800;font-size:16px;cursor:pointer}
+.kc-note{margin:0;font-size:12px;color:var(--faint);text-align:center}
+@media(max-width:560px){.kage-chat{right:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100vh - 16px);border-radius:18px}}
+@media(prefers-reduced-motion:reduce){.nj *,.nj-rope,.nj-bubble{animation:none!important;transition:none!important}}
+
+.nj-ledge{position:absolute;width:120px;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,var(--coral),transparent);box-shadow:0 0 14px color-mix(in srgb,var(--coral) 55%,transparent);opacity:0;transition:opacity .2s;pointer-events:none}
+.nj-ledge.show{opacity:.85}

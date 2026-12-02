@@ -1,0 +1,28 @@
+/* Keyframes and motion used by the page art (spider, avatar, caret, popups). */
+a{color:var(--moon)}a:hover{color:var(--white)}
+.shimmer{animation:shimmer 3s ease-in-out infinite alternate}
+@keyframes shimmer{from{opacity:.35}to{opacity:.8}}
+.spider2{animation:sp2 14s linear infinite}
+@keyframes sp2{0%{transform:translate(560.0px,170.9px)}20%{transform:translate(620.0px,294.8px)}40%{transform:translate(745.0px,380.0px)}60%{transform:translate(687.5px,561.1px)}80%{transform:translate(399.8px,304.1px)}100%{transform:translate(560.0px,170.9px)}}
+.legs{transform-box:fill-box;transform-origin:center;animation:legs .25s ease-in-out infinite alternate}
+@keyframes legs{to{transform:scaleY(.85)}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+@keyframes ping{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.stage{animation:stage 5s ease-in-out infinite}
+@keyframes stage{0%,100%{border-color:var(--line)}10%,30%{border-color:var(--butter)}}
+.caret{animation:caret 1s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
+.avt-breathe{animation:avtBreathe 3.2s ease-in-out infinite}
+.avt-type{animation:avtType .28s ease-in-out infinite alternate}
+.avt-type2{animation:avtType .28s ease-in-out .14s infinite alternate}
+.avt-blink{transform-box:fill-box;transform-origin:center;animation:avtBlink 5s infinite}
+@keyframes avtBreathe{50%{transform:translateY(-2px)}}
+@keyframes avtType{to{transform:translateY(-4px)}}
+@keyframes avtBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1);transform-origin:90% 100%}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+.guide{animation:guide 2.4s ease-in-out infinite}
+@keyframes guide{50%{transform:translateY(-6px)}}
+.panel{animation:panel .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes panel{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
