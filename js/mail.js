@@ -10,7 +10,7 @@
       const r = await fetch(cfg().endpoint || "/api/hire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
       let j = {}; try { j = await r.json(); } catch {}
       if (r.ok) return { ok: true };
-      return { ok: false, error: j.error || "The mail server said no.", fallback: ![400, 413, 429].includes(r.status) };
+      return { ok: false, error: j.error || "The mail server said no.", fallback: ![400, 413, 422, 429].includes(r.status) };
     } catch { return { ok: false, error: "I can't reach the mail server.", fallback: true }; }
   }
   const mailto = p => `mailto:${root.SITE_CONFIG.email}?subject=${encodeURIComponent("Portfolio: " + p.name + " wants to talk")}&body=${encodeURIComponent(p.message + "\n\n— " + p.name + " (" + p.email + ")")}`;

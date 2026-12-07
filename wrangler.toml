@@ -2,3 +2,11 @@ name = "harsh-portfolio"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "harsh-portfolio-mail"
+database_id = "334d11cb-f19e-4584-b418-215ad4350e65"

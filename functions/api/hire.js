@@ -1,7 +1,8 @@
 // Cloudflare Pages Function: POST /api/hire  (the "sudo hire harsh" mail).
 // Gmail account A (SMTP_USER) sends to account B (MAIL_TO) with the visitor in CC.
-// Secrets: SMTP_USER, SMTP_PASS (a Gmail app password), MAIL_TO. Needs the nodejs_compat flag (wrangler.toml).
+// Secrets: SMTP_USER, SMTP_PASS (a Gmail app password), MAIL_TO. Needs nodejs_compat, the DB (D1) and AI bindings (wrangler.toml).
 import nodemailer from "nodemailer";
+import { take, release, looksJunk, isRelevant } from "../../lib/guard.js";
 const SITE = "https://harshwithai.com";
 const EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
 const clean = s => String(s || "").replace(/\s+/g, " ").trim(); // \s also covers every line break
@@ -43,6 +44,21 @@ export async function onRequestPost({ request, env }) {
   if (!EMAIL.test(email)) return json(400, { error: "That email doesn't look right." });
   if (message.length < 10) return json(400, { error: "Please write a few words about what you need." });
   if (!env.SMTP_USER || !env.SMTP_PASS || !env.MAIL_TO) return json(503, { error: "Mail isn't set up on the server yet." });
+  if (!env.DB) return json(503, { error: "Mail isn't set up on the server yet." }); // never send without limits
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const tooMany = () => json(429, { error: "Sending limit reached. Please try again tomorrow, or email me directly." });
+  if (!await take(env.DB, "attempt", ip)) return tooMany();
+  const offTopic = () => json(422, { error: "\u26a0 This doesn't look like a work enquiry. Tell me about your project, role or question." });
+  if (looksJunk(message)) return offTopic();
+  // If the model is unavailable, let the message through: the limits below still apply.
+  try { if (env.AI && !await isRelevant(env.AI, message)) return offTopic(); }
+  catch (e) { console.error("[mail] relevance check failed:", e.message); }
+  const slots = [];
+  for (const [kind, value] of [["ip", ip], ["email", email.toLowerCase()], ["all", "all"]]) {
+    const slot = await take(env.DB, kind, value);
+    if (!slot) { for (const s of slots) await release(env.DB, s); return tooMany(); }
+    slots.push(slot);
+  }
   try {
     await nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } }).sendMail({
       from: { name: "Harsh Sharma · Portfolio", address: env.SMTP_USER },
@@ -53,6 +69,8 @@ export async function onRequestPost({ request, env }) {
       text: `${name} <${email}> sent this from harshwithai.com:\n\n${message}\n\nUse Reply all to continue the conversation.`,
       html: template({ name, email, message })
     });
-  } catch (e) { console.error("[mail] send failed:", e.message); return json(502, { error: "Couldn't send the mail right now." }); }
+  } catch (e) {
+    for (const s of slots) await release(env.DB, s); // a failed send does not use up the limit
+    console.error("[mail] send failed:", e.message); return json(502, { error: "Couldn't send the mail right now." }); }
   return json(200, { ok: true });
 }
