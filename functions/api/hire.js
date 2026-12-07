@@ -2,7 +2,7 @@
 // Sends via Resend (free tier). Secrets (Pages > Settings > Variables): RESEND_API_KEY, MAIL_TO.
 // Without a verified domain Resend only delivers to the account owner's email, so set MAIL_TO to that address.
 const EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
-const clean = s => String(s || "").replace(/[\r\n  ]+/g, " ").trim();
+const clean = s => String(s || "").replace(/[\r\n\u2028\u2029]+/g, " ").trim();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const json = (code, obj) => new Response(JSON.stringify(obj), { status: code, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 

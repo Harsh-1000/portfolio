@@ -25,6 +25,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: node tests/mail.test.mjs
+      - run: node tests/hire.test.mjs
       - run: node tools/build.mjs
         env:
           SITE_URL: ${{ vars.SITE_URL }}

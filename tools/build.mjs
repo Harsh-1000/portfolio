@@ -13,7 +13,7 @@ const fill = s => s.replaceAll("%SITE_URL%", SITE_URL).replaceAll("%CONTACT_EMAI
 
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out);
 for (const d of ["assets", "config", "css", "data", "js", "resume", "sections", "theme"]) fs.cpSync(path.join(root, d), path.join(out, d), { recursive: true });
-for (const f of ["index.html", "robots.txt", "sitemap.xml", "llms.txt", "_headers"]) {
+for (const f of ["index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "_headers"]) {
   let s = fs.readFileSync(path.join(root, f), "utf8");
   if (f === "index.html") s = s.replace(/<div([^>]*?) data-include="([^"]+)"([^>]*)><\/div>/g, (_, a, file, b) => `<div${a}${b}>${fs.readFileSync(path.join(root, file), "utf8")}</div>`);
   fs.writeFileSync(path.join(out, f), fill(s));
