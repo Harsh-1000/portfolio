@@ -5,7 +5,10 @@
   "description": "Portfolio site + tiny mail endpoint (sudo hire harsh).",
   "scripts": {
     "start": "node server/server.js",
-    "test": "node tests/bot.test.mjs"
+    "test": "node tests/bot.test.mjs",
+    "build": "node tools/build.mjs"
   },
-  "dependencies": { "nodemailer": "^6.9.16" }
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
 }
