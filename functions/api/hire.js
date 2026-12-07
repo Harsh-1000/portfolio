@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: POST /api/hire  (the "sudo hire harsh" mail).
-// Sends via Resend (free tier). Secrets: RESEND_API_KEY, MAIL_TO, and MAIL_FROM.
-// MAIL_FROM is an address on a domain verified in Resend, e.g. hello@harshwithai.com. With it the visitor is CC'd.
-// Without it Resend's test sender is used, which only delivers to the Resend account owner (no CC).
+// Gmail account A (SMTP_USER) sends to account B (MAIL_TO) with the visitor in CC.
+// Secrets: SMTP_USER, SMTP_PASS (a Gmail app password), MAIL_TO. Needs the nodejs_compat flag (wrangler.toml).
+import nodemailer from "nodemailer";
 const SITE = "https://harshwithai.com";
 const EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
 const clean = s => String(s || "").replace(/\s+/g, " ").trim(); // \s also covers every line break
@@ -9,7 +9,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const json = (code, obj) => new Response(JSON.stringify(obj), { status: code, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
 // Email clients need tables and inline styles.
-function template({ name, email, message, copied }) {
+function template({ name, email, message }) {
   const font = "font-family:Segoe UI,Helvetica,Arial,sans-serif";
   return `<!doctype html><html><body style="margin:0;padding:0;background:#eceaf2">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eceaf2"><tr><td align="center" style="padding:28px 12px">
@@ -23,7 +23,7 @@ function template({ name, email, message, copied }) {
 <tr><td style="padding:18px 32px">
 <div style="background:#f6f4fa;border-left:4px solid #e8794f;border-radius:8px;padding:18px 20px;font-size:16px;line-height:1.6;color:#23263f;white-space:pre-wrap;word-break:break-word">${esc(message)}</div>
 </td></tr>
-<tr><td style="padding:0 32px 28px;font-size:14px;line-height:1.6;color:#5d6080">${copied ? "You are both on this mail. Use <b>Reply all</b> to continue the conversation." : `Reply to this mail to answer ${esc(name)}.`}</td></tr>
+<tr><td style="padding:0 32px 28px;font-size:14px;line-height:1.6;color:#5d6080">You are both on this mail. Use <b>Reply all</b> to continue the conversation.</td></tr>
 <tr><td style="background:#0d1024;padding:22px 32px;font-size:14px;line-height:1.7;color:#a9abcc">
 <div style="color:#f4e9cf;font-weight:700;font-size:16px">Harsh Sharma</div>AI &amp; Backend Engineer &middot; MCP servers, RAG, LLM agents, AWS<br>
 <a href="${SITE}" style="color:#e8794f">harshwithai.com</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/harsh-sharma-181065230/" style="color:#e8794f">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Harsh-1000" style="color:#e8794f">GitHub</a>
@@ -31,7 +31,7 @@ function template({ name, email, message, copied }) {
 </table></td></tr></table></body></html>`;
 }
 
-export const onRequestGet = ({ env }) => json(200, { configured: !!(env.RESEND_API_KEY && env.MAIL_TO) });
+export const onRequestGet = ({ env }) => json(200, { configured: !!(env.SMTP_USER && env.SMTP_PASS && env.MAIL_TO) });
 
 export async function onRequestPost({ request, env }) {
   const text = await request.text();
@@ -42,21 +42,17 @@ export async function onRequestPost({ request, env }) {
   if (name.length < 2) return json(400, { error: "Please tell me your name." });
   if (!EMAIL.test(email)) return json(400, { error: "That email doesn't look right." });
   if (message.length < 10) return json(400, { error: "Please write a few words about what you need." });
-  if (!env.RESEND_API_KEY || !env.MAIL_TO) return json(503, { error: "Mail isn't set up on the server yet." });
-  const copied = !!env.MAIL_FROM;
-  const r = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: `Harsh Sharma <${env.MAIL_FROM || "onboarding@resend.dev"}>`,
-      to: [env.MAIL_TO],
-      ...(copied ? { cc: [email] } : {}),
-      reply_to: copied ? [email, env.MAIL_TO] : [email],
+  if (!env.SMTP_USER || !env.SMTP_PASS || !env.MAIL_TO) return json(503, { error: "Mail isn't set up on the server yet." });
+  try {
+    await nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } }).sendMail({
+      from: { name: "Harsh Sharma · Portfolio", address: env.SMTP_USER },
+      to: env.MAIL_TO,
+      cc: email,
+      replyTo: [email, env.MAIL_TO],
       subject: `[Portfolio] ${name} wants to talk`,
-      text: `${name} <${email}> sent this from harshwithai.com:\n\n${message}\n\n${copied ? "Use Reply all to continue the conversation." : "Reply to this mail to answer."}`,
-      html: template({ name, email, message, copied })
-    })
-  });
-  if (!r.ok) { console.error("[mail] resend", r.status, await r.text()); return json(502, { error: "Couldn't send the mail right now." }); }
+      text: `${name} <${email}> sent this from harshwithai.com:\n\n${message}\n\nUse Reply all to continue the conversation.`,
+      html: template({ name, email, message })
+    });
+  } catch (e) { console.error("[mail] send failed:", e.message); return json(502, { error: "Couldn't send the mail right now." }); }
   return json(200, { ok: true });
 }
