@@ -2,10 +2,10 @@
 // - copies only public files (never server/, tests/, node_modules/)
 // - pre-renders sections/*.html into index.html so crawlers and AI scrapers see the real text without running JS
 // - fills %SITE_URL%, %LASTMOD%, %CONTACT_EMAIL% (read from config/site.config.js)
-// SITE_URL env var = the live address, e.g. https://harsh-portfolio.pages.dev (or your own domain later).
+// SITE_URL env var = the live address, e.g. https://harshwithai.com.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url))), out = path.join(root, "dist");
-const SITE_URL = (process.env.SITE_URL || "https://harsh-portfolio.pages.dev").replace(/\/+$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://harshwithai.com").replace(/\/+$/, "");
 const cfg = fs.readFileSync(path.join(root, "config/site.config.js"), "utf8");
 const CONTACT_EMAIL = (cfg.match(/email:\s*"([^"]+)"/) || [])[1];
 if (!CONTACT_EMAIL) throw new Error("email not found in config/site.config.js");
