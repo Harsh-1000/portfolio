@@ -2,20 +2,12 @@
 // Gmail account A (SMTP_USER) sends to account B (MAIL_TO) with the visitor in CC.
 // Secrets: SMTP_USER, SMTP_PASS (a Gmail app password), MAIL_TO. Needs nodejs_compat, the DB (D1) and AI bindings (wrangler.toml).
 import nodemailer from "nodemailer";
-import tls from "node:tls";
 import { take, release, looksJunk, isRelevant } from "../../lib/guard.js";
 const SITE = "https://harshwithai.com";
 const EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
 const clean = s => String(s || "").replace(/\s+/g, " ").trim(); // \s also covers every line break
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const json = (code, obj) => new Response(JSON.stringify(obj), { status: code, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
-
-// We open the connection to Gmail ourselves: nodemailer would otherwise call dns.lookup, which Cloudflare lacks.
-function gmailSocket(_, done) {
-  const host = "smtp.gmail.com";
-  const socket = tls.connect({ host, port: 465, servername: host }, () => { socket.off("error", done); done(null, { connection: socket, secured: true }); });
-  socket.once("error", done);
-}
 
 // Email clients need tables and inline styles.
 function template({ name, email, message }) {
@@ -68,7 +60,7 @@ export async function onRequestPost({ request, env }) {
     slots.push(slot);
   }
   try {
-    await nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, getSocket: gmailSocket, auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } }).sendMail({
+    await nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } }).sendMail({
       from: { name: "Harsh Sharma · Portfolio", address: env.SMTP_USER },
       to: env.MAIL_TO,
       cc: email,

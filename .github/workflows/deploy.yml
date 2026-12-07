@@ -45,6 +45,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
       - uses: cloudflare/wrangler-action@v3
         with:
+          wranglerVersion: "4.171.1"  # v3 (the default) breaks mail: no real node:dns / node:tls
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=harsh-portfolio --branch=main
