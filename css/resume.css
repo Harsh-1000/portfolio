@@ -25,12 +25,31 @@
 /* chat beside the resume */
 body.resume-open .kage-chat{z-index:2100}
 @media(min-width:721px){body.resume-open.kage-open .resume-back{padding-right:440px}}
-/* each point is a button: highlight it on hover */
-.resume-text span{cursor:pointer;border-radius:3px}
-.resume-text span.lit{background:color-mix(in srgb,var(--coral) 28%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 28%,transparent)}
-.resume-hint{color:var(--moon);font-weight:700;text-align:center}
-/* make the resume buttons catch the eye */
-.hdr-resume,.hero-resume{animation:resumeGlow 2.2s ease-out infinite}
-.hero-resume{min-height:50px;display:inline-flex;align-items:center;gap:8px;padding:0 20px;border-radius:14px;border:2px solid var(--coral);background:var(--moon);color:#151933;font:700 16px var(--font-body);cursor:pointer}
-@keyframes resumeGlow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coral) 75%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent}}
-@media(prefers-reduced-motion:reduce){.hdr-resume,.hero-resume{animation:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 45%,transparent)}}
+/* our own selection (word / line / section): smoother than native selection over absolutely placed text */
+.resume-text{user-select:none;-webkit-user-select:none;cursor:pointer}
+.resume-text i{position:absolute;pointer-events:none;border-radius:3px;mix-blend-mode:multiply;transition:left .08s,top .08s,width .08s,height .08s,opacity .12s}
+.resume-text i.hov{background:#ffe3a3}
+.resume-text i.sel{background:#ffbfa6}
+/* the hint bar: impossible to miss */
+.resume-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:10px 14px;background:var(--coral);color:var(--on-coral);font:700 15px var(--font-body)}
+.resume-tools .rt-hand{display:inline-block;font-size:20px;animation:rtPoint 1s ease-in-out infinite}
+@keyframes rtPoint{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.resume-tools .rt-hand{animation:none}.resume-text i{transition:none}}
+
+/* Kage's mini tutorial beside the resume */
+.resume-coach{position:fixed;z-index:2150;left:max(14px,calc(50vw - 430px - 250px));top:50%;transform:translateY(-50%);width:228px;display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px 10px;padding:14px;border:1px solid var(--coral);border-radius:16px;background:var(--night);color:var(--ink);font:15px/1.45 var(--font-body);box-shadow:0 20px 40px -16px #000}
+.resume-coach[hidden],.resume-coach-mini[hidden]{display:none}
+.resume-coach .rc-av,.resume-coach-mini svg{width:44px;height:36px}
+.resume-coach .rc-av svg{width:44px;height:36px}
+.resume-coach b{color:var(--moon);font-size:17px}
+.resume-coach p{grid-column:1/-1;margin:0;min-height:66px}
+.rc-dots{grid-column:1/-1;display:flex;gap:6px}.rc-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}.rc-dots i.on{background:var(--coral)}
+.rc-btns{grid-column:1/-1;display:flex;gap:8px}
+.rc-btns button{flex:1;min-height:36px;border-radius:10px;border:1px solid var(--line-2);background:none;color:var(--ink);font:600 13px var(--font-body);cursor:pointer}
+.rc-btns button[data-rc="done"]{background:var(--coral);border-color:var(--coral);color:var(--on-coral)}
+.resume-coach-mini{position:fixed;z-index:2150;left:14px;bottom:14px;display:flex;align-items:center;gap:6px;padding:6px 14px 6px 8px;border:1px solid var(--coral);border-radius:999px;background:var(--night);color:var(--ink);font:700 14px var(--font-body);cursor:pointer}
+.rc-hand{color:#000;position:absolute;z-index:2;font-size:26px;line-height:1;transform:translate(-35%,-10%);pointer-events:none;transition:left .4s ease,top .4s ease;filter:drop-shadow(0 2px 3px #0008)}
+.rc-hand[hidden]{display:none}
+body.kage-open .resume-coach,body.kage-open .resume-coach-mini{display:none}
+/* not enough room beside the resume: sit at the bottom */
+@media(max-width:1359px){.resume-coach{left:12px;right:12px;top:auto;bottom:12px;transform:none;width:auto;max-width:420px;margin:0 auto}.resume-coach p{min-height:0}}

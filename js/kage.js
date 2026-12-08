@@ -75,7 +75,7 @@
   function explain(text) {
     openChat(); mailFlow.cancel();
     const t = String(text).replace(/\s+/g, " ").trim();
-    ask(t, `Tell me more about this from the resume: “${t.length > 140 ? t.slice(0, 140) + "…" : t}”`, `Explain this part of Harsh's resume in simple words, including what the technologies in it are: "${t.slice(0, 400)}"`);
+    ask(t, `Tell me more about this from the resume: “${t.length > 140 ? t.slice(0, 140) + "…" : t}”`, `Explain this part of Harsh's resume in simple words, including what the technologies in it are: "${t.slice(0, 1200)}"`);
   }
   root.KageChat = { open: openChat, close, explain, isOpen: () => open };
 })(window);

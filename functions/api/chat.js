@@ -35,7 +35,7 @@ export async function onRequestPost({ request, env }) {
   const text = await request.text();
   if (text.length > 6000) return json(413, { error: "Too long." });
   let d; try { d = JSON.parse(text); } catch { return json(400, { error: "Bad request." }); }
-  const question = String(d.question || "").trim().slice(0, 700);
+  const question = String(d.question || "").trim().slice(0, 1500);
   if (!question) return json(400, { error: "Ask something." });
   if (!env.AI || !env.DB) return json(503, { error: "Model unavailable." });
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
