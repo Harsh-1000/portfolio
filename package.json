@@ -10,5 +10,6 @@
   },
   "dependencies": {
     "nodemailer": "^6.9.16"
-  }
+  },
+  "license": "UNLICENSED"
 }

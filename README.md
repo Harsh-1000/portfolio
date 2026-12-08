@@ -1,5 +1,7 @@
 # Harsh Sharma · portfolio (one scrolling site)
 
+> © 2026 Harsh Sharma. All rights reserved. Proprietary design and code, see LICENSE. Do not copy or reuse.
+
 Run: `python3 -m http.server 8030` in this folder, open http://localhost:8030
 
 Sections (each is its own file in `sections/`, loaded by `js/include.js`):
