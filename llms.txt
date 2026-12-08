@@ -1,14 +1,14 @@
-# Harsh Sharma · Freelance AI Engineer
+# Harsh With AI · Harsh Sharma, AI and Backend Engineer
 
-> Harsh Sharma is a freelance AI and backend engineer available for hire. He builds MCP servers, RAG pipelines, fine-tuned LLMs, voice agents and event-driven AWS systems.
+> Harsh With AI is the portfolio of Harsh Sharma, an AI and backend engineer. He builds MCP servers, RAG pipelines, fine-tuned LLMs, voice agents and event-driven AWS systems.
 
 - Site: %SITE_URL%/
-- Hire / contact: %CONTACT_EMAIL%
+- Contact: %CONTACT_EMAIL%
 - GitHub: https://github.com/Harsh-1000
 - LinkedIn: https://www.linkedin.com/in/harsh-sharma-181065230/
 - Resume (PDF): %SITE_URL%/resume/Harsh_Sharma_Resume.pdf
 
-## Services
+## Areas of work
 - AI agents and MCP servers
 - RAG pipelines and LLM fine-tuning
 - Voice agents

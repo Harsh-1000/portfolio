@@ -17,13 +17,20 @@
 
   /* A tiny question-and-answer flow. say(text, extra) shows a line (terminal or chat); returns a promise. */
   function flow(say) {
-    let step = null, d = {};
+    let step = null, d = {}, misses = 0;
+    // Something that is clearly a new question, not an answer to the form.
+    const asksSomething = t => /\?\s*$/.test(t) || /^(what|who|where|when|why|how|which|does|do|did|is|are|can|could|has|have|tell|show|explain|give)\b/i.test(t);
+    const leave = async () => { step = null; await say("(Email cancelled, nothing was sent. Type sudo hire harsh to start again.)"); return false; };
     const f = {
       get active() { return step !== null; },
-      async start() { step = "name"; d = {}; await say("sudo: password not required for great engineers. Let's email Harsh. (type cancel to stop)\nFirst, what's your name?"); },
+      cancel() { step = null; },
+      async start() { step = "name"; d = {}; misses = 0; await say("sudo: password not required for great engineers. Let's email Harsh. (type cancel to stop)\nFirst, what's your name?"); },
       async handle(raw) {
         const t = String(raw || "").trim();
         if (/^\/?(cancel|quit|exit|stop|no)$/i.test(t) && step !== "confirm") { step = null; await say("Cancelled. Nothing was sent."); return; }
+        // returns false when the text was not for this form, so the caller answers it normally
+        if ((step === "name" || step === "confirm") && asksSomething(t)) return leave();
+        if (step === "email" && !t.includes("@") && (asksSomething(t) || t.split(/\s+/).length > 2 || ++misses > 1)) return leave();
         if (step === "name") {
           if (t.length < 2) return say("I need a name (2+ characters).");
           d.name = t.slice(0, 80); step = "email"; return say(`Nice to meet you, ${d.name}. Your email? Harsh replies there, and you'll be CC'd on the mail.`);
@@ -46,6 +53,7 @@
             return say(`${r.error} Type sudo hire harsh to try again.`);
           }
           if (/^(n|no|nope|cancel)$/i.test(t)) { step = null; return say("Okay, nothing sent. Type sudo hire harsh whenever you're ready."); }
+          if (++misses > 1) return leave();
           return say("Please answer yes or no.");
         }
       }

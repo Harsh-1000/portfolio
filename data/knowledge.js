@@ -7,6 +7,10 @@
      answer    the exact, resume-backed text
      action    optional: "resume" shows an Open resume button */
 window.KAGE_KB = [
+  { id: "portfolio", title: "How this portfolio was built",
+    tags: "portfolio website site hosting cloudflare pages github actions pipeline deployment domain seo spam rate limit",
+    questions: ["How was this website built?", "Where is this site hosted?", "How is the portfolio deployed?"],
+    answer: "This portfolio is plain HTML, CSS and JavaScript on Cloudflare Pages at harshwithai.com. GitHub Actions tests and deploys every push. The contact form is a Cloudflare function that sends through Gmail, protected by send limits stored in D1 and an embedding-based relevance check on Workers AI. The sections are pre-rendered at build time so search engines can read them." },
   { id: "about", title: "About Harsh",
     tags: "who is harsh introduction summary profile overview background engineer developer",
     questions: ["Who is Harsh?", "Tell me about Harsh", "Give me a summary", "What does he do?"],

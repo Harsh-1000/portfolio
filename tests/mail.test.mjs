@@ -20,4 +20,8 @@ const n = sent.length; ({ f, out } = await run(["cancel"])); ok(!f.active && sen
 ok(out.at(-1).x && out.at(-1).x.mailto.startsWith("mailto:harshgoku001@gmail.com"), "503 falls back to a mailto link");
 ({ f, out } = await run(["Rita", "rita@corp.com", "A long enough message", "yes"], { ok: false, status: 429, json: async () => ({ error: "Too many messages" }) }));
 ok(!out.at(-1).x && /Too many/.test(out.at(-1).t), "429 shows the error, no mailto fallback");
+// a new question must get out of the form instead of being treated as a bad answer
+for (const answers of [["what are his skills?"], ["Rita", "tell me about his projects"], ["Rita", "nope", "still wrong"], ["Rita", "rita@corp.com", "A long enough message", "what is MCP?"]]) {
+  const before = sent.length; ({ f, out } = await run(answers)); ok(!f.active && sent.length === before, `leaves the form: ${answers.at(-1)}`);
+}
 console.log(fail ? `${fail} FAILED` : "all mail checks passed"); process.exit(fail ? 1 : 0);

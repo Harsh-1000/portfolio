@@ -8,10 +8,26 @@
 
   /* Desktop only: an invisible text layer over the resume image makes every line selectable. Selecting shows a small "Ask" button. */
   function textLayer(page) {
-    const L = root.RESUME_LINES; if (!L || !DESKTOP()) return;
+    const L = root.RESUME_LINES; if (!L) return;
+    // Group wrapped lines into one point, so a click picks the whole sentence.
+    const groups = [];
+    L.forEach((l, i) => {
+      const p = L[i - 1], near = p && l[1] - p[1] > 0.5 && l[1] - p[1] < 1.6;
+      const wraps = near && !/^[–•-]/.test(l[4]) && ((l[0] > 8.5 && l[0] < 12) || (p[2] > 70 && Math.abs(l[0] - p[0]) < 0.3));
+      if (wraps) groups[groups.length - 1].push(i); else groups.push([i]);
+    });
+    const groupOf = []; groups.forEach((g, n) => g.forEach(i => { groupOf[i] = n; }));
     const layer = document.createElement("div"); layer.className = "resume-text";
-    layer.innerHTML = L.map(l => `<span style="left:${l[0]}%;top:${l[1]}%;--w:${l[2]};--h:${l[3]}">${esc(l[4])}</span>`).join("");
+    layer.innerHTML = L.map((l, i) => `<span data-g="${groupOf[i]}" style="left:${l[0]}%;top:${l[1]}%;--w:${l[2]};--h:${l[3]}">${esc(l[4])}</span>`).join("");
     page.appendChild(layer);
+    const lit = (g, on) => layer.querySelectorAll(`span[data-g="${g}"]`).forEach(s => s.classList.toggle("lit", on));
+    layer.addEventListener("mouseover", e => { const s = e.target.closest("span"); if (s) lit(s.dataset.g, true); });
+    layer.addEventListener("mouseout", e => { const s = e.target.closest("span"); if (s) lit(s.dataset.g, false); });
+    layer.addEventListener("click", e => {
+      const s = e.target.closest("span"), sel = getSelection();
+      if (!s || (sel && !sel.isCollapsed) || !root.KageChat) return; // a drag selection keeps its own Ask button
+      root.KageChat.explain(groups[+s.dataset.g].map(i => L[i][4]).join(" ").replace(/^[–•-]\s*/, ""));
+    });
     const fit = () => {
       const ph = page.clientHeight, pw = page.clientWidth;
       layer.style.setProperty("--ph", ph + "px");
@@ -22,7 +38,7 @@
     };
     if (window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(page); } else addEventListener("resize", fit);
     page.querySelector("img").addEventListener("load", fit); fit();
-    const hint = document.createElement("p"); hint.className = "resume-hint"; hint.textContent = "Select any line to ask Kage about it"; page.parentElement.parentElement.querySelector(".resume-head").after(hint);
+    const hint = document.createElement("p"); hint.className = "resume-hint"; hint.textContent = DESKTOP() ? "👆 Click any point and Kage will explain it" : "👆 Tap any point and Kage will explain it"; page.parentElement.parentElement.querySelector(".resume-head").after(hint);
     askBtn = document.createElement("button"); askBtn.type = "button"; askBtn.className = "resume-ask"; askBtn.hidden = true;
     askBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></svg><span>Ask</span>';
     askBtn.title = "Ask Kage to explain this"; askBtn.addEventListener("mousedown", e => e.preventDefault());

@@ -4,7 +4,7 @@
    With both endpoints empty, everything runs in the browser (no server, no cost).
 
    embedding.endpoint  POST { texts: string[] }                -> { vectors: number[][] }
-   generator.endpoint  POST { question, context: string[], system } -> { reply: string }
+   generator.endpoint  POST { question, history } -> { reply: string }
    Plug in your own models by filling the endpoints below; nothing else needs to change. */
 window.KAGE_CONFIG = {
   embedding: {
@@ -13,9 +13,9 @@ window.KAGE_CONFIG = {
     timeoutMs: 6000
   },
   generator: {
-    endpoint: "",              // e.g. "https://your-host/chat"  (your small fine-tuned model)
-    modelName: "harsh-qwen2.5-lora",
-    timeoutMs: 8000
+    endpoint: "/api/chat",     // functions/api/chat.js (Cloudflare Workers AI). Falls back to resume matching if down.
+    modelName: "Llama 4 Scout (Workers AI)",
+    timeoutMs: 15000
   },
   retrieval: {
     topK: 3,

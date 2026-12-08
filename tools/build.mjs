@@ -18,6 +18,7 @@ for (const f of ["index.html", "404.html", "robots.txt", "sitemap.xml", "llms.tx
   if (f === "index.html") s = s.replace(/<div([^>]*?) data-include="([^"]+)"([^>]*)><\/div>/g, (_, a, file, b) => `<div${a}${b}>${fs.readFileSync(path.join(root, file), "utf8")}</div>`);
   fs.writeFileSync(path.join(out, f), fill(s));
 }
+fs.copyFileSync(path.join(root, "favicon.ico"), path.join(out, "favicon.ico"));
 const left = fs.readFileSync(path.join(out, "index.html"), "utf8").match(/data-include=|%[A-Z_]+%/g);
 if (left) throw new Error("unfilled placeholders in dist/index.html: " + [...new Set(left)]);
 console.log(`built dist/ for ${SITE_URL}`);

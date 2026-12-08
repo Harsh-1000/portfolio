@@ -25,4 +25,12 @@
 /* chat beside the resume */
 body.resume-open .kage-chat{z-index:2100}
 @media(min-width:721px){body.resume-open.kage-open .resume-back{padding-right:440px}}
-@media(pointer:coarse),(max-width:720px){.resume-hint{display:none}}
+/* each point is a button: highlight it on hover */
+.resume-text span{cursor:pointer;border-radius:3px}
+.resume-text span.lit{background:color-mix(in srgb,var(--coral) 28%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 28%,transparent)}
+.resume-hint{color:var(--moon);font-weight:700;text-align:center}
+/* make the resume buttons catch the eye */
+.hdr-resume,.hero-resume{animation:resumeGlow 2.2s ease-out infinite}
+.hero-resume{min-height:50px;display:inline-flex;align-items:center;gap:8px;padding:0 20px;border-radius:14px;border:2px solid var(--coral);background:var(--moon);color:#151933;font:700 16px var(--font-body);cursor:pointer}
+@keyframes resumeGlow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coral) 75%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent}}
+@media(prefers-reduced-motion:reduce){.hdr-resume,.hero-resume{animation:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 45%,transparent)}}

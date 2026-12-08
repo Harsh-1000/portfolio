@@ -30,7 +30,7 @@
         const low = q.toLowerCase();
         if (low === "/clear") { lines().slice(1).forEach(l => l.remove()); return; }
         add("> " + q, "t-you");
-        if (mailFlow.active) { await mailFlow.handle(q); return; }
+        if (mailFlow.active && !root.Mail.isIntent(q) && (await mailFlow.handle(q)) !== false) return;
         if (root.Mail.isIntent(q)) { await wait(reduce ? 0 : 300); await mailFlow.start(); return; }
         if (low === "/help" || low === "help" || low === "?") { add(HELP, "t-dim", "term-sub"); return; }
         if (low === "/resume") { add("⎿ opening resume", "t-dim", "term-sub"); root.Resume.open(); return; }
@@ -41,10 +41,10 @@
         const [r] = await Promise.all([root.KageEngine.answer(query), wait(reduce ? 0 : 450)]);
         if (r.kind === "how") {
           add("⎿ how I work", "t-dim", "term-sub");
-          await type("I embed your question, match it to Harsh's resume with cosine similarity, and only answer from what matches. Click the ninja, then ⓘ, for the full walkthrough."); return;
+          await type("I find the closest facts about Harsh with embeddings, then an AI model on Cloudflare writes the answer using his profile and general tech knowledge. Click the ninja, then ⓘ, for the full walkthrough."); return;
         }
         add(`⎿ ${r.sources && r.sources.length ? r.sources.length + " match" + (r.sources.length > 1 ? "es" : "") : "no matches"}`, "t-dim", "term-sub");
-        if (root.KAGE_CONFIG.generator.endpoint && r.kind === "answer") add(`⏺ Ask(${root.KAGE_CONFIG.generator.modelName})`, "t-tool");
+        if (r.mode === "model") add(`⏺ Ask(${root.KAGE_CONFIG.generator.modelName})`, "t-tool");
         await type(r.text);
         if (r.action === "resume") root.Resume.open();
       } finally { busy = false; }

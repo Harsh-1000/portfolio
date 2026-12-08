@@ -43,7 +43,7 @@ window.KAGE_LINES = {
     proof: "Scores you can verify, plus two awards from his company. Hover a lantern!",
     contact: "Like what you see? Say hi to Harsh. Email works best."
   },
-  greeting: "Hi! I'm Kage, Harsh's ninja bot. I answer strictly from his resume and work, so ask me anything about him.",
+  greeting: "Hi! I'm Kage, Harsh's ninja bot. Ask me about his work, or about the tech behind it, like MCP, RAG or AI agents.",
   outside: "That's outside what I know. I only answer from Harsh's resume and work. Try asking about his projects, skills, certifications or awards, or email him at harshgoku001@gmail.com.",
   quick: [
     { label: "What did he build?", q: "What has Harsh built?" },
@@ -55,14 +55,14 @@ window.KAGE_LINES = {
     { label: "How do you work?", how: true }
   ],
   how: {
-    title: "How I work (Embeddings + Cosine Similarity + Small Model)",
-    intro: "At first Harsh thought of training a small model on his work, vs. using an embedding model with cosine similarity. Because a resume has a limited, exact knowledge base, cosine similarity over embeddings is better — zero guessing!",
+    title: "How I work (Retrieval + a language model)",
+    intro: "I know Harsh's resume and projects, and a language model turns that into a real conversation.",
     steps: [
-      ["1 · Embed question", "Your question is turned into a normalized vector (hashed word + character n-gram embeddings, or a remote embedding model)."],
-      ["2 · Cosine similarity", "I compute cosine similarity against every chunk of Harsh's resume and pick the closest verified matches above threshold."],
-      ["3 · Grounded answer (or small model)", "Right now I quote the top cosine-matched resume facts directly. Optionally, Harsh's small fine-tuned model (harsh-qwen2.5-lora) can phrase only those matched facts."],
-      ["4 · Strict resume boundary", "If cosine similarity is too low, I refuse instead of hallucinating outside Harsh's resume."]
+      ["1 · Your question", "It is sent to a small function on Cloudflare, with the last few turns so follow-ups make sense."],
+      ["2 · Harsh's profile", "The function gives the model verified facts about Harsh and how this site was built."],
+      ["3 · The model answers", "Llama 4 Scout on Cloudflare Workers AI writes the reply. It may use general tech knowledge, but is told never to invent facts about Harsh."],
+      ["4 · Backup", "If the model is unavailable, I match your question to the resume with cosine similarity in your browser and quote it."]
     ],
-    why: "Why embeddings + cosine similarity over a standalone LLM? A resume's knowledge is small and fixed. Cosine retrieval keeps answers 100% faithful to the resume and updates instantly without retraining."
+    why: "AI can still make mistakes, so treat the resume as the source of truth."
   }
 };

@@ -6,6 +6,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let panel, log, input, busy = false, open = false;
+  const history = []; // last few turns, so follow-up questions make sense
   const mailFlow = root.Mail.flow(async (t, x) => { const m = addMsg("bot", esc(t).replace(/\n/g, "<br>")); if (x && x.mailto) { const a = document.createElement("a"); a.className = "kact"; a.href = x.mailto; a.textContent = "Open mail app"; m.appendChild(a); } });
 
   function build() {
@@ -14,21 +15,21 @@
     panel.innerHTML = `
       <div class="kc-head">
         <span class="kc-av">${root.NinjaArt ? root.NinjaArt.avatar : ""}</span>
-        <div class="kc-name"><b>Kage</b><span>● Harsh's ninja bot · answers from his resume</span></div>
+        <div class="kc-name"><b>Kage</b><span>● Harsh's AI ninja · knows his work</span></div>
         <button type="button" class="kc-btn" data-how aria-label="How does Kage work?" title="How do I work?">ⓘ</button>
         <button type="button" class="kc-btn" data-close aria-label="Close chat">×</button>
       </div>
       <div class="kc-log" role="log" aria-live="polite" aria-label="Conversation"></div>
       <div class="kc-chips" aria-label="Quick questions"></div>
       <form class="kc-in" autocomplete="off"><label for="kageInput" style="position:absolute;left:-9999px">Ask Kage</label><input id="kageInput" placeholder="Ask Kage about Harsh…" enterkeyhint="send"><button type="submit" aria-label="Send">→</button></form>
-      <p class="kc-note">Answers come only from Harsh's resume and work. To email him, type <b>sudo hire harsh</b>.</p>`;
+      <p class="kc-note">AI answers can be wrong; the resume is the source of truth. To email him, type <b>sudo hire harsh</b>.</p>`;
     document.body.appendChild(panel);
     log = panel.querySelector(".kc-log"); input = panel.querySelector("input");
     const chips = panel.querySelector(".kc-chips");
     LINES.quick.forEach(ch => { const b = document.createElement("button"); b.type = "button"; b.className = "kchip"; b.textContent = ch.label; b.addEventListener("click", () => chip(ch)); chips.appendChild(b); });
     panel.querySelector("[data-close]").addEventListener("click", close);
     panel.querySelector("[data-how]").addEventListener("click", () => { addMsg("me", "How do you work?"); showHow(); });
-    panel.querySelector("form").addEventListener("submit", e => { e.preventDefault(); const v = input.value; input.value = ""; ask(v); });
+    panel.querySelector("form").addEventListener("submit", e => { e.preventDefault(); if (busy) return; const v = input.value; input.value = ""; ask(v); });
     panel.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); close(); } });
     const here = root.Ninja && root.Ninja.where();
     addMsg("bot", LINES.greeting + (here ? `\nYou're in the ${here} section.` : ""));
@@ -41,13 +42,18 @@
     const H = LINES.how, st = Engine.status();
     addMsg("bot how", `<h4>${esc(H.title)}</h4><p>${esc(H.intro)}</p><ol>${H.steps.map(s => `<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join("")}</ol><p class="kstat">embeddings: ${esc(st.embeddings)}<br>small model: ${esc(st.generator)}</p><p class="kwhy">${esc(H.why)}</p>`);
   }
-  async function ask(raw, shown) {
+  async function ask(raw, shown, prompt) {
     const q = (raw || "").trim(); if (!q || busy) return; busy = true; addMsg("me", shown || q);
-    if (mailFlow.active || root.Mail.isIntent(q)) { try { if (mailFlow.active) await mailFlow.handle(q); else await mailFlow.start(); } finally { busy = false; } return; }
+    if (mailFlow.active || root.Mail.isIntent(q)) {
+      let mine = true;
+      try { if (root.Mail.isIntent(q)) await mailFlow.start(); else mine = (await mailFlow.handle(q)) !== false; } catch (e) { mailFlow.cancel(); busy = false; throw e; }
+      if (mine) { busy = false; return; }
+    }
     const typing = addMsg("bot", '<span class="kdots" aria-label="Kage is thinking"><i></i><i></i><i></i></span>');
     try {
-      const [r] = await Promise.all([Engine.answer(q), wait(reduce ? 0 : 450)]);
+      const [r] = await Promise.all([Engine.answer(q, { history, prompt }), wait(reduce ? 0 : 450)]);
       typing.remove();
+      if (r.kind !== "how") { history.push({ q: prompt || q, a: r.text }); history.splice(0, history.length - 3); }
       if (r.kind === "how") { showHow(); return; }
       const m = addMsg("bot", ""), span = document.createElement("span"); m.appendChild(span);
       if (reduce || !CFG.typingSpeed) span.textContent = r.text;
@@ -67,9 +73,9 @@
   function close() { open = false; if (panel) panel.hidden = true; root.dispatchEvent(new Event("kage:close")); }
   /* From the resume pop-up: the visitor selected a line and pressed "Ask". */
   function explain(text) {
-    openChat();
+    openChat(); mailFlow.cancel();
     const t = String(text).replace(/\s+/g, " ").trim();
-    ask(t, `Tell me more about this line from the resume: “${t.length > 140 ? t.slice(0, 140) + "…" : t}”`);
+    ask(t, `Tell me more about this from the resume: “${t.length > 140 ? t.slice(0, 140) + "…" : t}”`, `Explain this part of Harsh's resume in simple words, including what the technologies in it are: "${t.slice(0, 400)}"`);
   }
   root.KageChat = { open: openChat, close, explain, isOpen: () => open };
 })(window);

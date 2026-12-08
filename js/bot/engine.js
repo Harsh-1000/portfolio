@@ -48,7 +48,7 @@
       }).sort((a, b) => b.score - a.score);
     },
 
-    async answer(raw) {
+    async answer(raw, opts) {
       const q = (raw || "").trim(); const cfg = CFG(), L = LINES();
       if (!q) return { kind: "empty", text: "" };
       const low = q.toLowerCase();
@@ -57,23 +57,20 @@
       if (!this.ready) await this.init();
       const ranked = await this.retrieve(q);
       const top = ranked.slice(0, cfg.retrieval.topK);
-      if (!top.length || top[0].score < cfg.retrieval.minScore) return { kind: "outside", text: L.outside, sources: [] };
+      const found = top.length && top[0].score >= cfg.retrieval.minScore;
+      // The model sees Harsh's whole profile on the server, so it also takes questions retrieval cannot match.
+      const o = opts || {}, reply = cfg.generator.endpoint ? await this.generate(o.prompt || q, o.history || []) : null;
+      if (reply) return { kind: "answer", text: reply, sources: [], action: found ? top[0].chunk.action || null : null, mode: "model" };
+      if (!found) return { kind: "outside", text: L.outside, sources: [] };
       const sources = top.filter(t => t.score >= cfg.retrieval.minScore).map(t => ({ id: t.chunk.id, title: t.chunk.title, score: +t.score.toFixed(2) }));
-      let text = top[0].chunk.answer, mode = "retrieval";
-      const g = cfg.generator;
-      if (g.endpoint) {
-        const reply = await this.generate(q, sources.map(s => this.chunks.find(c => c.id === s.id).answer));
-        if (reply) { text = reply; mode = "model"; }
-      }
-      return { kind: "answer", text, sources, action: top[0].chunk.action || null, mode };
+      return { kind: "answer", text: top[0].chunk.answer, sources, action: top[0].chunk.action || null, mode: "retrieval" };
     },
 
-    /* Optional small model: POST { question, context, system } -> { reply } */
-    async generate(question, context) {
+    /* The model behind /api/chat: POST { question, history } -> { reply }. Returns null if unavailable. */
+    async generate(question, history) {
       const g = CFG().generator; const ac = new AbortController(); const t = setTimeout(() => ac.abort(), g.timeoutMs);
       try {
-        const r = await fetch(g.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ac.signal,
-          body: JSON.stringify({ question, context, system: "Answer only from the context about Harsh Sharma. If it is not in the context, say you don't know." }) });
+        const r = await fetch(g.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ac.signal, body: JSON.stringify({ question, history }) });
         if (!r.ok) return null; const j = await r.json(); return (j.reply || "").trim() || null;
       } catch (e) { return null; } finally { clearTimeout(t); }
     },
