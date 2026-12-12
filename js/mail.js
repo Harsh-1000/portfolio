@@ -20,11 +20,11 @@
     let step = null, d = {}, misses = 0;
     // Something that is clearly a new question, not an answer to the form.
     const asksSomething = t => /\?\s*$/.test(t) || /^(what|who|where|when|why|how|which|does|do|did|is|are|can|could|has|have|tell|show|explain|give)\b/i.test(t);
-    const leave = async () => { step = null; await say("(Email cancelled, nothing was sent. Type sudo hire harsh to start again.)"); return false; };
+    const leave = async () => { step = null; await say("(Email cancelled, nothing was sent. Type hire harsh to start again.)"); return false; };
     const f = {
       get active() { return step !== null; },
       cancel() { step = null; },
-      async start() { step = "name"; d = {}; misses = 0; await say("sudo: password not required for great engineers. Let's email Harsh. (type cancel to stop)\nFirst, what's your name?"); },
+      async start() { step = "name"; d = {}; misses = 0; await say("Let's email Harsh. (type cancel to stop)\nFirst, what's your name?"); },
       async handle(raw) {
         const t = String(raw || "").trim();
         if (/^\/?(cancel|quit|exit|stop|no)$/i.test(t) && step !== "confirm") { step = null; await say("Cancelled. Nothing was sent."); return; }
@@ -50,9 +50,9 @@
             const r = await send(p);
             if (r.ok) return say(`Sent! Harsh got your message, and a copy is in your inbox (${p.email}). He'll reply there.`);
             if (r.fallback) return say(`${r.error} Opening your mail app instead, just press send.`, { mailto: mailto(p) });
-            return say(`${r.error} Type sudo hire harsh to try again.`);
+            return say(`${r.error} Type hire harsh to try again.`);
           }
-          if (/^(n|no|nope|cancel)$/i.test(t)) { step = null; return say("Okay, nothing sent. Type sudo hire harsh whenever you're ready."); }
+          if (/^(n|no|nope|cancel)$/i.test(t)) { step = null; return say("Okay, nothing sent. Type hire harsh whenever you're ready."); }
           if (++misses > 1) return leave();
           return say("Please answer yes or no.");
         }

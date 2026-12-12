@@ -16,8 +16,7 @@ window.KAGE_LINES = {
       { label: "What has he built?", q: "What has Harsh built?" },
       { label: "MCP & RAG", q: "What MCP and RAG work has he done?" },
       { label: "Certifications", q: "What certifications does he have?" },
-      { label: "✉ Hire Harsh", q: "sudo hire harsh" },
-      { label: "How do you work?", how: true }
+      { label: "✉ Hire Harsh", q: "hire harsh" },
     ]
   },
   resumeHang: {
@@ -29,8 +28,7 @@ window.KAGE_LINES = {
       { label: "200K+ Scraping & RAG", q: "Tell me about the web scraping work" },
       { label: "Contata Intern", q: "What did he do at Contata?" },
       { label: "Certifications", q: "What certifications does he have?" },
-      { label: "Education & CGPA", q: "Where did he study and what is his CGPA?" },
-      { label: "How Kage works", how: true }
+      { label: "Education & CGPA", q: "Where did he study and what is his CGPA?" }
     ]
   },
   sections: {
@@ -51,18 +49,7 @@ window.KAGE_LINES = {
     { label: "Education", q: "Where did he study?" },
     { label: "Certifications", q: "What certifications does he have?" },
     { label: "Why hire him?", q: "Why should we hire him?" },
-    { label: "✉ sudo hire harsh", q: "sudo hire harsh" },
-    { label: "How do you work?", how: true }
+    { label: "✉ Hire Harsh", q: "hire harsh" }
   ],
-  how: {
-    title: "How I work (Retrieval + a language model)",
-    intro: "I know Harsh's resume and projects, and a language model turns that into a real conversation.",
-    steps: [
-      ["1 · Your question", "It is sent to a small function on Cloudflare, with the last few turns so follow-ups make sense."],
-      ["2 · Harsh's profile", "The function gives the model verified facts about Harsh and how this site was built."],
-      ["3 · The model answers", "Llama 4 Scout on Cloudflare Workers AI writes the reply. It may use general tech knowledge, but is told never to invent facts about Harsh."],
-      ["4 · Backup", "If the model is unavailable, I match your question to the resume with cosine similarity in your browser and quote it."]
-    ],
-    why: "AI can still make mistakes, so treat the resume as the source of truth."
-  }
+  secret: "That one is a ninja secret 🥷. Ask me about Harsh's projects, skills, certifications or experience instead."
 };

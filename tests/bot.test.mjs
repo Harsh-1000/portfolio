@@ -18,5 +18,6 @@ const outScope = ["what is the weather today", "who won the cricket world cup", 
 let fail = 0;
 for (const [q, id] of inScope) { const r = await E.answer(q); const ok = r.kind === "answer" && r.sources[0].id === id; if (!ok) { fail++; console.log("FAIL in-scope:", q, "->", r.kind, r.sources?.map(s => s.id + ":" + s.score).join(",")); } }
 for (const q of outScope) { const r = await E.answer(q); if (r.kind !== "outside") { fail++; console.log("FAIL out-of-scope:", q, "->", r.kind, r.sources?.map(s => s.id + ":" + s.score).join(",")); } }
-for (const [q, k] of [["hi", "greeting"], ["how do you work?", "how"], ["", "empty"]]) { const r = await E.answer(q); if (r.kind !== k) { fail++; console.log("FAIL intent:", q, r.kind); } }
-console.log(fail ? `${fail} failure(s)` : `all ${inScope.length + outScope.length + 3} checks passed`); process.exit(fail ? 1 : 0);
+for (const [q, k] of [["hi", "greeting"], ["how do you work?", "secret"], ["", "empty"]]) { const r = await E.answer(q); if (r.kind !== k) { fail++; console.log("FAIL intent:", q, r.kind); } }
+{ const r = await E.answer("What certifications does he have?"); if (!/https:\/\/verify\.skilljar\.com\/c\/j867juydwm4j/.test(r.text) || !/https:\/\/www\.salesforce\.com\/trailblazer\/v3hi2a6ir5tykwgema/.test(r.text)) { fail++; console.log("FAIL certs answer must carry both verify links:", r.text); } else console.log("ok  : certs answer carries both verify links"); }
+console.log(fail ? `${fail} failure(s)` : `all ${inScope.length + outScope.length + 4} checks passed`); process.exit(fail ? 1 : 0);

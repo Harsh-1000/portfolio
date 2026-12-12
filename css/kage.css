@@ -87,14 +87,6 @@
 .kdots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:kdot 1s infinite ease-in-out}
 .kdots i:nth-child(2){animation-delay:.15s}.kdots i:nth-child(3){animation-delay:.3s}
 @keyframes kdot{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
-.kmsg.how{white-space:normal;max-width:100%;background:var(--panel);border:1px solid var(--line)}
-.kmsg.how h4{margin:0 0 4px;font-size:16px;color:var(--moon)}
-.kmsg.how p{margin:0 0 8px}
-.kmsg.how ol{margin:0 0 8px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.kmsg.how li{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--night)}
-.kmsg.how li b{font:700 12px var(--font-mono);color:var(--coral)}
-.kmsg.how .kstat{font:12px var(--font-mono);color:var(--faint)}
-.kmsg.how .kwhy{color:var(--muted)}
 .kc-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow-y:auto;padding-bottom:2px;scrollbar-width:none}
 .kc-chips .kchip:nth-child(6){border-color:var(--coral);color:var(--moon)}
 .kc-chips .kchip{flex:none;padding:7px 12px}
@@ -107,3 +99,4 @@
 
 .nj-ledge{position:absolute;width:120px;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,var(--coral),transparent);box-shadow:0 0 14px color-mix(in srgb,var(--coral) 55%,transparent);opacity:0;transition:opacity .2s;pointer-events:none}
 .nj-ledge.show{opacity:.85}
+.kmsg a,.term-line a{color:var(--coral);text-underline-offset:2px;overflow-wrap:anywhere}

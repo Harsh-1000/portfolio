@@ -53,7 +53,7 @@
       if (!q) return { kind: "empty", text: "" };
       const low = q.toLowerCase();
       if (/^(hi|hello|hey|yo|namaste|hola)\b/.test(low) && low.split(/\s+/).length <= 3) return { kind: "greeting", text: L.greeting };
-      if (/\bhow\b.*\b(you|kage|this|bot)\b.*\b(work|works|function|built|made|trained|run)\b|\bexplain (yourself|how you)\b/.test(low)) return { kind: "how", text: L.how.intro };
+      if (/\bhow\b.*\b(you|kage|bot)\b.*\b(work|works|function|built|made|trained|run)\b|\bexplain (yourself|how you)\b/.test(low)) return { kind: "secret", text: L.secret, sources: [] };
       if (!this.ready) await this.init();
       const ranked = await this.retrieve(q);
       const top = ranked.slice(0, cfg.retrieval.topK);

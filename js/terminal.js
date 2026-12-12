@@ -2,8 +2,8 @@
 (function (root) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CMDS = { "/projects": "What has Harsh built?", "/skills": "What are his skills?", "/experience": "How much experience does he have?", "/certs": "What certifications does he have?", "/awards": "What awards has he won?", "/contact": "How can I contact him?", whoami: "Who is Harsh?", "cat resume.md": "Who is Harsh?" };
-  const HELP = "/projects  /skills  /experience  /certs  /awards  /contact  /howbuilt  /resume  /clear\nsudo hire harsh   email Harsh from here (you get a CC)\nOr just ask in plain English.";
-  const CHIPS = /^(What has Harsh built\?|Why should we hire him\?|\/certs|\/howbuilt|sudo hire harsh|What has he built\?|\/contact)$/i;
+  const HELP = "/projects  /skills  /experience  /certs  /awards  /contact  /resume  /clear\nhire harsh        email Harsh from here (you get a CC). Techy? sudo hire harsh works too.\nOr just ask in plain English.";
+  const CHIPS = /^(What has Harsh built\?|Why should we hire him\?|\/certs|sudo hire harsh|hire harsh|What has he built\?|\/contact)$/i;
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   function mount(input) {
@@ -18,8 +18,9 @@
     const add = (txt, cls, extra) => { const d = document.createElement("div"); d.className = "term-line " + cls + (extra ? " " + extra : ""); if (sub && extra) d.style.cssText = sub; d.textContent = txt; col.insertBefore(d, spacer); trim(); return d; };
     async function type(text) {
       const d = document.createElement("div"); d.className = "term-line"; d.innerHTML = '<span class="t-co">⏺ </span>'; const b = document.createElement("span"); d.appendChild(b); col.insertBefore(d, spacer);
-      if (reduce) { b.textContent = text; trim(); return d; }
+      if (reduce) { b.textContent = text; if (root.Linkify) root.Linkify(b); trim(); return d; }
       for (let i = 0; i < text.length; i += 3) { b.textContent = text.slice(0, i + 3); trim(); await wait(12); }
+      if (root.Linkify) root.Linkify(b);
       return d;
     }
     /* "thinking" line while the model answers, like Claude Code: a spinning glyph, a changing verb and a timer */
@@ -49,15 +50,12 @@
         if (low === "/help" || low === "help" || low === "?") { add(HELP, "t-dim", "term-sub"); return; }
         if (low === "/resume") { add("⎿ opening resume", "t-dim", "term-sub"); root.Resume.open(); return; }
         if (low === "ls") { add("about.md  projects/  skills.md  certs.md  contact.md", "t-tool"); return; }
-        const query = CMDS[low] || (low === "/howbuilt" ? "how do you work" : q);
+        const query = CMDS[low] || q;
         const key = (query.match(/[a-z]{4,}/gi) || ["query"]).slice(0, 2).join(" ").toLowerCase();
         add(`⏺ Search(knowledge/ · "${key}")`, "t-tool");
         const stopThink = think();
         let r; try { [r] = await Promise.all([root.KageEngine.answer(query), wait(reduce ? 0 : 450)]); } finally { stopThink(); }
-        if (r.kind === "how") {
-          add("⎿ how I work", "t-dim", "term-sub");
-          await type("I find the closest facts about Harsh with embeddings, then an AI model on Cloudflare writes the answer using his profile and general tech knowledge. Click the ninja, then ⓘ, for the full walkthrough."); return;
-        }
+        if (r.kind === "secret") { await type(r.text); return; }
         add(`⎿ ${r.sources && r.sources.length ? r.sources.length + " match" + (r.sources.length > 1 ? "es" : "") : "no matches"}`, "t-dim", "term-sub");
         if (r.mode === "model") add(`⏺ Ask(${root.KAGE_CONFIG.generator.modelName})`, "t-tool");
         await type(r.text);

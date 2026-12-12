@@ -81,8 +81,7 @@ try {
   // chat + resume
   await ev(`document.querySelector('.nj').click()`); await sleep(700);
   ok(await ev(`!document.querySelector('.kage-chat').hidden`), "clicking Kage opens the chat window");
-  await ev(`[...document.querySelectorAll('.kc-chips .kchip')].find(b=>/How do you work/.test(b.textContent)).click()`); await sleep(400);
-  ok(await ev(`document.querySelector('.kmsg.how')?.innerText.includes('cosine')`), "'How do you work?' explains embeddings + cosine");
+  ok(await ev(`!document.querySelector('[data-how]') && ![...document.querySelectorAll('.kc-chips .kchip')].some(b=>/work/i.test(b.textContent))`), "no 'how do you work' chip or info icon (it is a secret)");
   await ev(`(()=>{const i=document.getElementById('kageInput');i.value='what is the weather';i.form.requestSubmit()})()`); await sleep(1500);
   ok(await ev(`document.querySelector('.kc-log').innerText.includes("outside what I know")`), "off-topic question is refused");
   await shot("chat"); await ev(`document.querySelector('[data-close]').click()`);

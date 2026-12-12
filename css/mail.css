@@ -17,6 +17,8 @@
 .sticky-note{display:block;text-align:left;max-width:260px;margin-top:8px;padding:14px 16px 16px;border:0;border-radius:3px 3px 18px 3px;background:var(--butter);color:var(--c-1d1830);font:15px/1.4 var(--font-body);box-shadow:0 14px 22px -12px #000,inset 0 -18px 18px -18px rgb(0 0 0/.18);transform:rotate(-2.5deg);cursor:pointer;transition:transform .2s}
 .sticky-note:hover,.sticky-note:focus-visible{transform:rotate(0) translateY(-3px)}
 .sticky-note code{display:block;margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--c-1d1830);color:var(--butter);font:600 14px var(--font-mono)}
+.sticky-note small{display:block;margin-top:8px;font-size:12px;line-height:1.35;opacity:.75}
+.sticky-note small i{font-family:var(--font-mono);font-style:normal}
 .sticky-note.in-scene{font-size:17px;max-width:none;margin:0;z-index:3}
 .sticky-note.in-scene code{font-size:16px}
 .talk-bubble small{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgb(0 0 0/.15);font:600 12px var(--font-mono);color:var(--c-a2452a)}
