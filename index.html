@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harsh With AI · Harsh Sharma, AI &amp; Backend Engineer</title>
 <meta name="description" content="Harsh With AI is the portfolio of Harsh Sharma, an AI and backend engineer building MCP servers, RAG pipelines, voice agents and AWS systems.">
@@ -32,27 +33,28 @@
 {"@type":"WebSite","@id":"%SITE_URL%/#website","url":"%SITE_URL%/","name":"Harsh With AI","alternateName":["HarshWithAI","Harsh AI","harshwithai.com"],"publisher":{"@id":"%SITE_URL%/#harsh"}}]}
 </script>
 <!-- THEME: edit files in /theme to change colors, fonts and motion -->
-<link rel="stylesheet" href="theme/typography.css?v=20261208i">
-<link rel="stylesheet" href="theme/colors.css?v=20261208i">
-<link rel="stylesheet" href="theme/base.css?v=20261208i">
-<link rel="stylesheet" href="theme/animations.css?v=20261208i">
-<link rel="stylesheet" href="theme/art.css?v=20261208i">
+<link rel="stylesheet" href="theme/typography.css?v=20261212a">
+<link rel="stylesheet" href="theme/colors.css?v=20261212a">
+<link rel="stylesheet" href="theme/base.css?v=20261212a">
+<link rel="stylesheet" href="theme/animations.css?v=20261212a">
+<link rel="stylesheet" href="theme/art.css?v=20261212a">
 <!-- COMPONENTS -->
-<link rel="stylesheet" href="css/scene.css?v=20261208i">
-<link rel="stylesheet" href="css/work.css?v=20261208i">
-<link rel="stylesheet" href="css/bands.css?v=20261208i">
-<link rel="stylesheet" href="css/kage.css?v=20261208i">
-<link rel="stylesheet" href="css/resume.css?v=20261208i">
-<link rel="stylesheet" href="css/mail.css?v=20261208i">
-<link rel="stylesheet" href="css/story.css?v=20261208i">
-<link rel="stylesheet" href="css/responsive.css?v=20261208i">
+<link rel="stylesheet" href="css/scene.css?v=20261212a">
+<link rel="stylesheet" href="css/work.css?v=20261212a">
+<link rel="stylesheet" href="css/bands.css?v=20261212a">
+<link rel="stylesheet" href="css/kage.css?v=20261212a">
+<link rel="stylesheet" href="css/resume.css?v=20261212a">
+<link rel="stylesheet" href="css/mail.css?v=20261212a">
+<link rel="stylesheet" href="css/deck.css?v=20261212a">
+<link rel="stylesheet" href="css/story.css?v=20261212a">
+<link rel="stylesheet" href="css/responsive.css?v=20261212a">
 </head>
 <body>
 <div style="background: var(--deep); color: var(--ink); font-family: var(--font-body); min-height: 100vh">
 <header class="site-header" style="position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--deep) 93.3%, transparent); border-bottom: 1px solid var(--night-2)">
 <div class="hdr" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
-<a href="#" style="font: 700 16px var(--font-mono); color: var(--moon); text-decoration: none">harsh<span style="color: var(--coral)">@</span>sharma</a>
-<nav class="hdr-nav" aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1"><a href="#terminal" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Terminal</a><a href="#work" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Projects</a><a href="#workshop" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Agents</a><a href="#journey" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Journey</a><a href="#skills" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Skills</a><a href="#proof" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Proof</a><a href="#contact" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Contact</a></nav>
+<a href="/" style="font: 700 16px var(--font-mono); color: var(--moon); text-decoration: none">harsh<span style="color: var(--coral)">@</span>sharma</a>
+<nav class="hdr-nav" aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1"><a href="/terminal" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Terminal</a><a href="/projects" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Projects</a><a href="/agents" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Agents</a><a href="/experience" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Journey</a><a href="/skills" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Skills</a><a href="/proof" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Proof</a><a href="/contact" style="padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none">Contact</a></nav>
 <button type="button" class="hdr-resume" data-open-resume aria-label="See my resume" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--coral); color: var(--on-coral); font: 600 16px var(--font-body); cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg><span>See my resume</span></button>
 </div>
 </header>
@@ -74,30 +76,32 @@
 </footer></div>
 </div>
 
-<script src="config/site.config.js?v=20261208i"></script>
-<script src="config/bot.config.js?v=20261208i"></script>
-<script src="data/kage-lines.js?v=20261208i"></script>
-<script src="data/knowledge.js?v=20261208i"></script>
-<script src="data/proof.js?v=20261208i"></script>
-<script src="data/resume-text.js?v=20261208i"></script>
-<script src="data/ai-terms.js?v=20261208i"></script>
-<script src="data/glossary.js?v=20261208i"></script>
-<script src="data/kage-random.js?v=20261208i"></script>
-<script src="js/bot/embedders.js?v=20261208i"></script>
-<script src="js/bot/engine.js?v=20261208i"></script>
-<script src="js/mail.js?v=20261208i"></script>
-<script src="js/include.js?v=20261208i"></script>
-<script src="js/scene.js?v=20261208i"></script>
-<script src="js/resume.js?v=20261208i"></script>
-<script src="js/terminal.js?v=20261208i"></script>
-<script src="js/workshop.js?v=20261208i"></script>
-<script src="js/proof.js?v=20261208i"></script>
-<script src="js/work.js?v=20261208i"></script>
-<script src="js/glossary.js?v=20261208i"></script>
-<script src="js/sky.js?v=20261208i"></script>
-<script src="js/kage.js?v=20261208i"></script>
-<script src="js/ninja.js?v=20261208i"></script>
-<script src="js/story.js?v=20261208i"></script>
-<script src="js/app.js?v=20261208i"></script>
+<script src="config/site.config.js?v=20261212a"></script>
+<script src="config/bot.config.js?v=20261212a"></script>
+<script src="data/kage-lines.js?v=20261212a"></script>
+<script src="data/knowledge.js?v=20261212a"></script>
+<script src="data/proof.js?v=20261212a"></script>
+<script src="data/resume-text.js?v=20261212a"></script>
+<script src="data/ai-terms.js?v=20261212a"></script>
+<script src="data/glossary.js?v=20261212a"></script>
+<script src="data/kage-random.js?v=20261212a"></script>
+<script src="js/bot/embedders.js?v=20261212a"></script>
+<script src="js/bot/engine.js?v=20261212a"></script>
+<script src="js/mail.js?v=20261212a"></script>
+<script src="js/include.js?v=20261212a"></script>
+<script src="js/scene.js?v=20261212a"></script>
+<script src="js/resume.js?v=20261212a"></script>
+<script src="js/terminal.js?v=20261212a"></script>
+<script src="js/workshop.js?v=20261212a"></script>
+<script src="js/deck.js?v=20261212a"></script>
+<script src="js/proof.js?v=20261212a"></script>
+<script src="js/work.js?v=20261212a"></script>
+<script src="js/glossary.js?v=20261212a"></script>
+<script src="js/sky.js?v=20261212a"></script>
+<script src="js/kage.js?v=20261212a"></script>
+<script src="js/ninja.js?v=20261212a"></script>
+<script src="js/router.js?v=20261212a"></script>
+<script src="js/story.js?v=20261212a"></script>
+<script src="js/app.js?v=20261212a"></script>
 </body>
 </html>

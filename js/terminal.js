@@ -22,6 +22,20 @@
       for (let i = 0; i < text.length; i += 3) { b.textContent = text.slice(0, i + 3); trim(); await wait(12); }
       return d;
     }
+    /* "thinking" line while the model answers, like Claude Code: a spinning glyph, a changing verb and a timer */
+    const GLYPH = ["·", "✢", "✳", "∗", "✻", "✽"], VERBS = ["Retrieving", "Embedding", "Cogitating", "Reading his resume", "Pondering", "Asking Llama", "Connecting dots", "Ninja-ing"];
+    function think() {
+      const d = document.createElement("div"); d.className = "term-line t-think";
+      d.innerHTML = '<span class="t-glyph"></span> <span class="t-verb"></span> <span class="t-dim t-time"></span>';
+      const g = d.querySelector(".t-glyph"), v = d.querySelector(".t-verb"), tm = d.querySelector(".t-time");
+      col.insertBefore(d, spacer); trim();
+      const t0 = Date.now(); let i = 0, vi = Math.floor(Math.random() * VERBS.length);
+      const paint = () => { g.textContent = GLYPH[i % GLYPH.length]; v.textContent = VERBS[vi % VERBS.length] + "…"; tm.textContent = "(" + Math.floor((Date.now() - t0) / 1000) + "s)"; };
+      paint();
+      if (reduce) return () => d.remove();
+      const a = setInterval(() => { i++; paint(); }, 140), b = setInterval(() => { vi++; }, 1800);
+      return () => { clearInterval(a); clearInterval(b); d.remove(); };
+    }
     const mailFlow = root.Mail.flow(async (t, x) => { await type(t); if (x && x.mailto) location.href = x.mailto; });
     const hist = []; let hi = 0, busy = false;
     async function ask(raw) {
@@ -38,7 +52,8 @@
         const query = CMDS[low] || (low === "/howbuilt" ? "how do you work" : q);
         const key = (query.match(/[a-z]{4,}/gi) || ["query"]).slice(0, 2).join(" ").toLowerCase();
         add(`⏺ Search(knowledge/ · "${key}")`, "t-tool");
-        const [r] = await Promise.all([root.KageEngine.answer(query), wait(reduce ? 0 : 450)]);
+        const stopThink = think();
+        let r; try { [r] = await Promise.all([root.KageEngine.answer(query), wait(reduce ? 0 : 450)]); } finally { stopThink(); }
         if (r.kind === "how") {
           add("⎿ how I work", "t-dim", "term-sub");
           await type("I find the closest facts about Harsh with embeddings, then an AI model on Cloudflare writes the answer using his profile and general tech knowledge. Click the ninja, then ⓘ, for the full walkthrough."); return;

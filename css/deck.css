@@ -1,0 +1,43 @@
+/* DECK (phones only): swipeable cards that replace the big scenes below 721px. */
+.deck{display:none;background:var(--night);padding:8px 0 20px}
+@media(max-width:720px){
+  .sc-proof .scene,.sc-workshop .scene,.sc-proof .scene-hint,.sc-workshop .scene-hint,#proof-card-m{display:none!important}
+  .deck{display:block}
+}
+.deck-view{overflow:hidden;touch-action:pan-y}
+.deck-track{display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.deck-slide{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:6px 16px 10px;opacity:.35;transform:scale(.94);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.deck-slide.on{opacity:1;transform:none}
+.deck-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.deck-nav>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--moon);font-size:24px;line-height:1;cursor:pointer}
+.deck-dots{display:flex;gap:4px;align-items:center}
+.deck-dots button{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.deck-dots button::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--line-2);transition:all .3s}
+.deck-dots button.on::after{width:22px;margin-left:-11px;border-radius:6px;background:var(--coral)}
+
+/* crew card: one agent, its work and a progress bar that fills while the card is showing */
+.crew-card{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:radial-gradient(ellipse at 50% 0,var(--c-2c2a66),var(--deep) 75%);border:1px solid var(--line);border-radius:22px;padding:26px 20px 22px;min-height:340px}
+.crew-card .bot{margin:6px 0 2px}
+.crew-n{font:12px var(--font-mono);color:var(--muted)}
+.crew-title{font-size:20px;font-weight:700;color:var(--moon)}
+.crew-title .dot,.crew-title .dot2,.crew-title .dot3{color:var(--coral)}
+.crew-text{font-size:15px;line-height:1.5;color:var(--ink-2);max-width:30em}
+.crew-bar{width:70%;height:6px;border-radius:3px;background:var(--panel);overflow:hidden;margin-top:6px}
+.crew-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--coral)}
+.deck-slide.on .crew-bar i{animation:crewFill 3.6s linear forwards}
+@keyframes crewFill{to{width:100%}}
+.crew-note{display:none;text-align:center;font:13px var(--font-mono);color:var(--muted);margin:10px 0 0}
+
+/* lantern card: one lantern and its detail card */
+.lan-card{display:flex;flex-direction:column;align-items:center;gap:14px}
+.lan-art{position:relative;width:130px;height:287px;flex:none}
+.lan-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lan-art span{position:absolute;left:0;right:0;text-align:center}
+.lan-k{top:34%;font:11px var(--font-pixel);color:var(--c-6b3a10)}
+.lan-b{top:46%;font-weight:800;line-height:1;color:var(--c-fff7e8);text-shadow:0 0 12px var(--c-ffcf8a),0 2px 0 var(--c-9a3412)}
+.lan-s{top:63%;font-size:12px;font-weight:600;color:var(--c-6b3a10)}
+.lan-art{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--lantern-glow) 55%,transparent));transition:filter .5s}
+.deck-slide.on .lan-art{filter:brightness(1.12) drop-shadow(0 0 40px var(--lantern-glow-hot)) drop-shadow(0 0 14px var(--glow,var(--butter)))}
+.lan-card .pcard{width:100%;box-sizing:border-box;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;animation:none}
+.lan-card .pcard img{width:100%;height:auto;aspect-ratio:16/8;border-radius:12px;object-fit:cover}
+@media(max-width:720px){.crew-note{display:block}}

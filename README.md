@@ -2,7 +2,9 @@
 
 > © 2026 Harsh Sharma. All rights reserved. Proprietary design and code, see LICENSE. Do not copy or reuse.
 
-Run: `python3 -m http.server 8030` in this folder, open http://localhost:8030
+Full explanation of everything (design, AI, database, mail, SEO, tests, CI/CD, Cloudflare): **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**
+
+Run like production: `node tools/build.mjs && npx wrangler pages dev dist --port 8030`, open http://localhost:8030 (quick raw preview: `python3 -m http.server 8030`, but `/skills` style addresses need the first way)
 
 Sections (each is its own file in `sections/`, loaded by `js/include.js`):
 hero · terminal (big CRT) · projects (6 cards, scraping card shows a mini spider on hover) · agent workshop · journey · skills · proof hall (lanterns) · contact

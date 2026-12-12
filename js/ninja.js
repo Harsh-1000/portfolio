@@ -16,7 +16,7 @@
   const AIM = 0.42;                          // viewport fraction where Kage likes to stand
   const HANG_Y = 118;                        // where the rope ends (feet) when hanging
   const HANG_SCROLL = 150;                   // scrolling past this unhooks him
-  const MIN_DWELL = 450;
+  const MIN_DWELL = 1000;                   // fewer hops while you read
   const TOP_SAFE = 150;                      // keep his feet below the sticky nav (72px) + his height
   const BOT_SAFE = 90;                     // ms between jumps
 
@@ -44,6 +44,30 @@
   const S = { x: 0, y: 0, pose: "idle", left: false, perch: null, busy: false, queued: null, lastJump: 0, cursor: null, section: null, bubbleTimer: 0, lineIdx: -1, hovered: false };
   let layer, el, spin, rope, bubble, sway, chaseTimer = 0, tick = false, settle = 0;
 
+  /* ----- keep clear of the text: he only lands where his body does not cover any words ----- */
+  const SKIP = ".scene,svg,script,style,noscript,#ninja-layer,.kage-chat,.talk-bubble,.gloss-tip,.kage-fab,[aria-hidden='true'],header";
+  const HALF = 26, BODY_H = 64;             // half his width, and how far his body rises above the feet
+  let TR = [], trAt = -9999;
+  function textRects() {                    // every word on the page, in page coordinates (cached ~1s)
+    const now = performance.now(); if (now - trAt < 1000 && TR.length) return TR; trAt = now;
+    const out = [], rg = document.createRange();
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => (/\S/.test(n.nodeValue) && n.parentElement && !n.parentElement.closest(SKIP)) ? 1 : 2 });
+    let n; while ((n = w.nextNode())) { rg.selectNodeContents(n); for (const r of rg.getClientRects()) if (r.width > 1 && r.height > 1) out.push({ l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY, b: r.bottom + scrollY }); }
+    return (TR = out);
+  }
+  // free spans along y between xa and xb: stretches where a body standing there touches no text
+  function freeSpans(y, xa, xb) {
+    const band = textRects().filter(r => r.b > y - BODY_H && r.t < y - 1), spans = []; let s = null;
+    for (let x = Math.ceil(xa); x <= xb; x += 8) {
+      const hit = band.some(r => r.r > x - HALF - 4 && r.l < x + HALF + 4);
+      if (!hit) { if (!s) s = { x0: x, x1: x }; else s.x1 = x; } else if (s) { spans.push(s); s = null; }
+    }
+    if (s) spans.push(s); return spans;
+  }
+  function nearestSpan(spans, pref) {
+    let best = null, bd = 1e9; spans.forEach(sp => { const d = pref < sp.x0 ? sp.x0 - pref : pref > sp.x1 ? pref - sp.x1 : 0; if (d < bd) { bd = d; best = sp; } }); return best;
+  }
+
   /* ----- perches ----- */
   function perches() {
     const out = [];
@@ -54,13 +78,26 @@
         const rg = document.createRange(); rg.selectNodeContents(e); const rs = rg.getClientRects(); r = rs[0]; if (!r || !r.width) return;
         left = r.left; right = r.right;
       } else { r = e.getBoundingClientRect(); if (!r.width) return; left = r.left; right = r.right; }
-      const sec = e.closest("section");
-      out.push({ el: e, x0: left + scrollX + 12, x1: right + scrollX - 12, y: r.top + scrollY, section: sec ? sec.id : "top" });
+      const sec = e.closest("section"), y = r.top + scrollY;
+      let x0 = left + scrollX + 12, x1 = right + scrollX - 12;
+      if (inZone(y)) { // only the ones he could actually use: find a stretch with no words under his body
+        const sp = nearestSpan(freeSpans(y, x0, Math.max(x0, x1)), S.cursor != null ? S.cursor : x0 + (x1 - x0) * 0.78);
+        if (!sp) return; x0 = sp.x0; x1 = sp.x1;
+      }
+      out.push({ el: e, x0, x1, y, section: sec ? sec.id : "top" });
     });
     return out.sort((a, b) => a.y - b.y);
   }
   const inZone = y => y - scrollY > TOP_SAFE && y - scrollY < innerHeight - BOT_SAFE;
-  function ledge() { return { virtual: true, el: null, x0: innerWidth - 250, x1: innerWidth - 70, y: scrollY + AIM * innerHeight, section: S.section || "top" }; }
+  function ledge() {
+    const base = scrollY + AIM * innerHeight;
+    for (const dy of [0, -50, 50, -100, 100, -150, 150, -200, 200]) { // look for a gap in the words, starting at his favourite height
+      const y = base + dy; if (!inZone(y)) continue;
+      const sp = nearestSpan(freeSpans(y, 30, innerWidth - 30), innerWidth - 120);
+      if (sp) return { virtual: true, el: null, x0: sp.x0, x1: sp.x1, y, section: S.section || "top" };
+    }
+    return { virtual: true, el: null, x0: innerWidth - 250, x1: innerWidth - 70, y: base, section: S.section || "top" };
+  }
   function chooseTarget() {
     if (scrollY < HANG_SCROLL) return { hang: true, x: innerWidth - 84, y: HANG_Y, x0: innerWidth - 84, x1: innerWidth - 84, section: "top" };
     const ps = perches(), vh = innerHeight, line = AIM * vh;
@@ -74,7 +111,7 @@
       const cur = vis.find(p => p.el === S.perch.el);
       if (cur) {
         if (S.wanderHold > Date.now()) return cur;
-        if (bs + 0.2 * vh > Math.abs(cur.y - scrollY - line)) return cur; // stay unless the new one is clearly better
+        if (bs + 0.3 * vh > Math.abs(cur.y - scrollY - line)) return cur; // stay unless the new one is clearly better
       }
     }
     return best;
@@ -265,8 +302,8 @@
     el.addEventListener("focus", () => { if (!root.KageChat.isOpen() && !S.busy) hoverLine(); });
     addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; S.cursor = e.clientX + scrollX; clearTimeout(chaseTimer); chaseTimer = setTimeout(chase, 140); }, { passive: true });
     addEventListener("scroll", () => { trot(); onScroll(); }, { passive: true });
-    addEventListener("resize", () => { layerSize(); S.perch = null; onScroll(); });
-    addEventListener("scenes:layout", () => { layerSize(); onScroll(); });
+    addEventListener("resize", () => { trAt = -9999; layerSize(); S.perch = null; onScroll(); });
+    addEventListener("scenes:layout", () => { trAt = -9999; layerSize(); onScroll(); });
     addEventListener("load", () => { layerSize(); onScroll(); });
     if (window.ResizeObserver) new ResizeObserver(() => { layerSize(); }).observe(document.body);
     addEventListener("kage:open", () => { hideBubble(); el.classList.add("away"); }); addEventListener("kage:close", () => el.classList.remove("away"));

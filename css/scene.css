@@ -53,3 +53,27 @@
 .term-stack.in .term-back{opacity:1;pointer-events:auto;transition-delay:.9s}
 @media(max-width:720px){.term-stack{display:none}}
 @media(prefers-reduced-motion:reduce){.scene-shrine,.scene-crt{transition:none}}
+
+/* terminal "thinking" line */
+.t-think{color:var(--c-cbbf9f)}
+.t-think .t-glyph{display:inline-block;width:1.1em;color:var(--coral);font-weight:700}
+.t-think .t-verb{background:linear-gradient(90deg,var(--c-8f8a78) 0,var(--c-fff6e2) 50%,var(--c-8f8a78) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tShimmer 1.4s linear infinite}
+@keyframes tShimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.t-think .t-verb{animation:none;color:var(--c-fff6e2)}}
+
+/* monitor hint: pulsing rings, a cursor that clicks the screen, and a label (gone once you hover or open it) */
+.mon-hint{transition:opacity .3s}
+.mh-ring{position:absolute;inset:-6px;border:4px solid var(--coral);border-radius:30px;opacity:0;animation:mhPulse 2.4s ease-out infinite}
+.mh-ring.r2{animation-delay:1.2s}
+@keyframes mhPulse{0%{transform:scale(.97);opacity:.9}100%{transform:scale(1.14);opacity:0}}
+.mh-tag{position:absolute;left:50%;top:-58px;transform:translateX(-50%);white-space:nowrap;background:var(--coral);color:var(--on-coral);font:700 18px var(--font-body);padding:9px 16px;border-radius:999px;box-shadow:0 10px 24px -8px #000;animation:mhBob 1.6s ease-in-out infinite}
+.mh-tag::after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:16px;background:var(--coral);transform:translateX(-50%) rotate(45deg)}
+@keyframes mhBob{50%{transform:translateX(-50%) translateY(-8px)}}
+.mh-cursor{position:absolute;left:180px;top:200px;width:44px;height:44px;animation:mhMove 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 6px #0009)}
+.mh-cursor i{position:absolute;left:3px;top:1px;width:14px;height:14px;border-radius:50%;border:3px solid #fff;opacity:0;animation:mhTap 3.2s ease-in-out infinite}
+@keyframes mhMove{0%{transform:translate(70px,80px) scale(1)}40%{transform:translate(0,0) scale(1)}50%{transform:translate(0,0) scale(.85)}60%{transform:translate(0,0) scale(1)}100%{transform:translate(70px,80px) scale(1)}}
+@keyframes mhTap{0%,45%{opacity:0;transform:scale(.4)}52%{opacity:1;transform:scale(1)}75%,100%{opacity:0;transform:scale(3.4)}}
+.term-stack.in .mon-hint,.monitor-hit:hover~.mon-hint{opacity:0}
+.sit{animation:sitNudge 2.6s ease-in-out infinite}
+@keyframes sitNudge{50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.mh-ring,.mh-tag,.mh-cursor,.mh-cursor i,.sit{animation:none}.mh-ring{opacity:.8}}

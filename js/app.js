@@ -11,5 +11,5 @@
   document.body.appendChild(fab);
   addEventListener("kage:open", () => document.body.classList.add("kage-open")); addEventListener("kage:close", () => document.body.classList.remove("kage-open"));
   window.Ninja.mount();
-  if (location.hash) { const t = document.querySelector(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+  window.Router.start();
 })();

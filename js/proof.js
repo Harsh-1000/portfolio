@@ -26,6 +26,20 @@ ${d.photo ? `<img src="${d.photo}" alt="${esc(d.title)} certificate and trophy" 
     function hover(i) { lans.forEach((l, j) => { const on = i === j, dim = i !== null && !on; l.classList.toggle("on", on); l.classList.toggle("dim", dim); plates[j].classList.toggle("on", on); plates[j].classList.toggle("dim", dim); pools[j].classList.toggle("on", on); }); if (i !== null) select(i); }
     lans.forEach((l, i) => { ["pointerenter", "focus", "click"].forEach(ev => l.addEventListener(ev, () => hover(i))); l.addEventListener("pointerleave", () => hover(null)); l.addEventListener("blur", () => hover(null)); });
     select(2);
+    deck(D);
+  }
+  /* phones: one lantern at a time, swiped like cards (the big hall is hidden below 721px) */
+  function deck(D) {
+    const sc = document.querySelector(".sc-proof .scene"); if (!sc || !root.Deck) return;
+    const slides = D.map(d => {
+      const c = document.createElement("div"); c.className = "lan-card"; c.style.setProperty("--glow", GLOW[d.tone] || GLOW.cream);
+      c.innerHTML = `<div class="lan-art"><img class="sway" src="assets/1dd9aec454d6d0feb949aa5e1c8cd680.png" alt=""><span class="lan-k">${esc(d.kicker)}</span><span class="lan-b" style="font-size:${d.big.length > 3 ? 24 : 30}px">${esc(d.big)}</span><span class="lan-s">${esc(d.sub)}</span></div>
+<div class="card pcard">${d.photo ? `<img src="${d.photo}" alt="${esc(d.title)} certificate">` : ""}<span style="font-size:13px;color:var(--c-a2452a);font-weight:600">${esc(d.meta)}</span><span style="font-size:19px;font-weight:700">${esc(d.title)}</span><span style="font-size:15px;color:var(--c-4a3a30);line-height:1.45">${esc(d.meaning)}</span>${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener" style="font-size:15px;font-weight:600;color:var(--c-a2452a)">Verify →</a>` : ""}</div>`;
+      return c;
+    });
+    const el = root.Deck.create(slides, { label: "Certifications and awards" }); el.classList.add("deck-proof");
+    sc.after(el);
+    const n = document.createElement("p"); n.className = "crew-note"; n.textContent = "swipe the lanterns ←  →"; el.after(n);
   }
   root.Proof = { init };
 })(window);
